@@ -21,4 +21,4 @@ const projectCard = <ProjectCard project={project} makers={makers} />
 const postCard = author ? <PostCard post={post} author={author} /> : null
 ```
 
-در صفحهٔ موقت `/projects`، پروژهٔ `team-site` با شناسه‌های `m-a` و `m-b` نمایش داده می‌شود. در `/blog`، نویسندهٔ `note-a` عضو `m-a` است. نمونه‌ها در `src/app/router.tsx` قرار دارند تا با آماده شدن صفحات نقش B، بتوان ورودی کارت‌ها را از فهرست‌های پروژه و نوشته خواند.
+فهرست‌ها، جزئیات و صفحهٔ هر عضو داده را از `src/data/projects.ts` و `src/data/posts.ts` می‌خوانند. پروژهٔ `team-site` به هر دو عضو وصل است. پروژهٔ `shop-b` و نوشتهٔ `note-b` به عضو `m-b` وصل‌اند و از جزئیات هرکدام می‌توان به `/team/member-b` برگشت. شناسهٔ پروژه یا نامک نوشتهٔ ناموجود، صفحهٔ «پیدا نشد» را نشان می‌دهد.
