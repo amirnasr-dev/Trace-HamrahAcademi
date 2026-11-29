@@ -17,3 +17,28 @@ export interface Member {
   avatar?: string
   pdfUrl?: string
 }
+
+export interface Project {
+  id: string
+  title: string
+  summary: string
+  problem: string
+  solution: string
+  tools: string[]
+  tags: string[]
+  lessons: string
+  makerIds: string[]
+  cover: { src: string; alt: string } | null
+  liveUrl?: string
+  repoUrl?: string
+}
+
+export interface Post {
+  slug: string
+  title: string
+  summary: string
+  body: string
+  authorId: string
+  publishedAt: string
+  tags: string[]
+}
