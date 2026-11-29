@@ -2,7 +2,10 @@ import {
   createRootRoute, createRoute, createRouter, Link, notFound,
 } from '@tanstack/react-router'
 import { members } from '../data/members'
+import type { Post, Project } from '../data/model'
 import { MemberCard } from '../ui/MemberCard'
+import { PostCard } from '../ui/PostCard'
+import { ProjectCard } from '../ui/ProjectCard'
 import { Layout } from './Layout'
 
 function MissingPage() {
@@ -58,36 +61,79 @@ function MemberPage() {
 }
 
 // Temporary destinations until the projects and blog pages are ready.
+const sampleProject: Project = {
+  id: 'team-site',
+  title: 'پروژهٔ نمونه',
+  summary: 'نمونهٔ یک پروژه با دو سازنده.',
+  problem: 'نمایش سهم هر دو عضو در یک پروژهٔ مشترک.',
+  solution: 'اتصال پروژه به شناسهٔ هر دو عضو.',
+  tools: ['React'],
+  tags: ['react'],
+  lessons: 'یک پروژه می‌تواند چند سازنده داشته باشد.',
+  makerIds: ['m-a', 'm-b'],
+  cover: null,
+}
+
+const samplePost: Post = {
+  slug: 'note-a',
+  title: 'نوشتهٔ نمونه',
+  summary: 'نمونه‌ای برای نمایش نام نویسنده و تاریخ روی کارت.',
+  body: 'این متن نمونه برای بررسی مسیر نوشته و پیوند نویسنده است.',
+  authorId: 'm-a',
+  publishedAt: '2026-11-29',
+  tags: ['react'],
+}
+
+const sampleMakers = members.filter(member => sampleProject.makerIds.includes(member.id))
+
 const projectsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/projects',
   component: () => (
-    <><h1>پروژه‌ها</h1><p>فهرست موقت پروژه‌ها</p>
-      <Link to="/projects/$id" params={{ id: 'team-site' }}>نمایش پروژهٔ نمونه</Link></>
+    <>
+      <h1>پروژه‌ها</h1>
+      <ProjectCard project={sampleProject} makers={sampleMakers} />
+    </>
   ),
 })
 
 const projectRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/projects/$id',
-  loader: ({ params }) => { if (params.id !== 'team-site') throw notFound() },
-  component: () => <><h1>پروژهٔ نمونه</h1><Link to="/projects">بازگشت به پروژه‌ها</Link></>,
+  loader: ({ params }) => {
+    if (params.id !== sampleProject.id) throw notFound()
+  },
+  component: () => <><h1>{sampleProject.title}</h1><Link to="/projects">بازگشت به پروژه‌ها</Link></>,
 })
 
 const blogRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/blog',
-  component: () => (
-    <><h1>وبلاگ</h1><p>فهرست موقت نوشته‌ها</p>
-      <Link to="/blog/$slug" params={{ slug: 'note-a' }}>نمایش نوشتهٔ نمونه</Link></>
-  ),
+  loader: () => {
+    const author = members.find(member => member.id === samplePost.authorId)
+    if (!author) throw notFound()
+    return author
+  },
+  component: BlogPreview,
 })
+
+function BlogPreview() {
+  const author = blogRoute.useLoaderData()
+  return (
+    <>
+      <h1>وبلاگ</h1>
+      <PostCard post={samplePost} author={author} />
+    </>
+  )
+}
 
 const postRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/blog/$slug',
-  loader: ({ params }) => { if (params.slug !== 'note-a') throw notFound() },
-  component: () => <><h1>نوشتهٔ نمونه</h1><Link to="/blog">بازگشت به وبلاگ</Link></>,
+  loader: ({ params }) => {
+    if (params.slug !== samplePost.slug) throw notFound()
+  },
+  component: () => <><h1>{samplePost.title}</h1><Link to="/blog">بازگشت به وبلاگ</Link></>,
 })
 
 const routeTree = rootRoute.addChildren([
