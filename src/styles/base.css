@@ -5,26 +5,125 @@
   background: #f8f7f2;
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; }
-#root { min-height: 100vh; display: flex; flex-direction: column; }
-.container { width: min(90rem, calc(100% - 2rem)); margin-inline: auto; }
-header, footer { background: white; padding-block: 1rem; }
-header { border-bottom: 1px solid #d9ded7; }
-footer { border-top: 1px solid #d9ded7; }
-.bar, nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.bar { justify-content: space-between; }
-.brand { font-size: 1.25rem; font-weight: bold; text-decoration: none; }
-nav a { padding-block: .35rem; text-underline-offset: .4em; text-decoration: none; }
-nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
-main { flex: 1; padding-block: clamp(2rem, 6vw, 4rem); }
-h1, h2, h3, p { margin: 0 0 .75rem; }
-h2 { margin-block-start: 2rem; }
-a, .role { color: #145847; }
-a:hover { text-decoration: underline; }
-:focus-visible { outline: 3px solid #145847; outline-offset: 3px; }
-.skip-link { position: absolute; inset-inline-start: 1rem; top: -6rem; background: white; padding: .5rem; }
-.skip-link:focus { top: .5rem; }
-.members { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.member-card { background: white; padding: 1.5rem; border: 1px solid #d9ded7; border-radius: 12px; }
-.member-card p { margin: 0; }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: min(90rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+header,
+footer {
+  background: white;
+  padding-block: 1rem;
+}
+
+header {
+  border-bottom: 1px solid #d9ded7;
+}
+
+footer {
+  border-top: 1px solid #d9ded7;
+}
+
+.bar,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.bar {
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a {
+  padding-block: .35rem;
+  text-underline-offset: .4em;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 .75rem;
+}
+
+h2 {
+  margin-block-start: 2rem;
+}
+
+a,
+.role {
+  color: #145847;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid #145847;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -6rem;
+  background: white;
+  padding: .5rem;
+}
+
+.skip-link:focus {
+  top: .5rem;
+}
+
+.members {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.member-card {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid #d9ded7;
+  border-radius: 12px;
+}
+
+.member-card p {
+  margin: 0;
+}
