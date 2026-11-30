@@ -5,6 +5,7 @@ import { members } from '../data/members'
 import { posts } from '../data/posts'
 import { projects } from '../data/projects'
 import { BlogPage } from '../features/blog/BlogPage'
+import { HomePage } from '../features/home/HomePage'
 import { ProjectsPage } from '../features/projects/ProjectsPage'
 import { MemberCard } from '../ui/MemberCard'
 import { Layout } from './Layout'
@@ -22,14 +23,7 @@ function MemberList() {
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: () => (
-    <>
-      <h1>معرفی تیم</h1>
-      <p>برای آشنایی با نقش هر عضو، نام او را انتخاب کنید.</p>
-      <h2>اعضای تیم</h2>
-      <MemberList />
-    </>
-  ),
+  component: HomePage,
 })
 
 const teamRoute = createRoute({
