@@ -1,44 +1,44 @@
 interface HistoryEntry {
-  title: string
-  period: string
-  description: string
+  title: string;
+  period: string;
+  description: string;
 }
 
 export interface Member {
-  id: string
-  slug: string
-  name: string
-  role: string
-  bio: string
-  skills: string[]
-  experience: HistoryEntry[]
-  education: HistoryEntry[]
-  links: { label: string; url: string }[]
-  avatar?: string
-  pdfUrl?: string
+  id: string;
+  slug: string;
+  name: string;
+  role: string;
+  bio: string;
+  skills: string[];
+  experience: HistoryEntry[];
+  education: HistoryEntry[];
+  links: { label: string; url: string }[];
+  avatar?: string;
+  pdfUrl?: string;
 }
 
 export interface Project {
-  id: string
-  title: string
-  summary: string
-  problem: string
-  solution: string
-  tools: string[]
-  tags: string[]
-  lessons: string
-  makerIds: string[]
-  cover: { src: string; alt: string } | null
-  liveUrl?: string
-  repoUrl?: string
+  id: string;
+  title: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  tools: string[];
+  tags: string[];
+  lessons: string;
+  makerIds: string[];
+  cover: { src: string; alt: string } | null;
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface Post {
-  slug: string
-  title: string
-  summary: string
-  body: string
-  authorId: string
-  publishedAt: string
-  tags: string[]
+  slug: string;
+  title: string;
+  summary: string;
+  body: string;
+  authorId: string;
+  publishedAt: string;
+  tags: string[];
 }

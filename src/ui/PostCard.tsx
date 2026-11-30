@@ -1,15 +1,15 @@
-import { Link } from '@tanstack/react-router'
-import type { Member, Post } from '../data/model'
+import { Link } from "@tanstack/react-router";
+import type { Member, Post } from "../data/model";
 
 interface PostCardProps {
-  post: Post
-  author: Member
+  post: Post;
+  author: Member;
 }
 
-const dateFormatter = new Intl.DateTimeFormat('fa-IR', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-})
+const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
 export function PostCard({ post, author }: PostCardProps) {
   return (
@@ -21,7 +21,7 @@ export function PostCard({ post, author }: PostCardProps) {
       </h2>
       <p>{post.summary}</p>
       <p>
-        نویسنده{' '}
+        نویسنده{" "}
         <Link to="/team/$slug" params={{ slug: author.slug }}>
           {author.name}
         </Link>
@@ -33,9 +33,11 @@ export function PostCard({ post, author }: PostCardProps) {
       </p>
       {post.tags.length > 0 && (
         <ul aria-label="برچسب‌های نوشته">
-          {post.tags.map(tag => <li key={tag}>{tag}</li>)}
+          {post.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
         </ul>
       )}
     </article>
-  )
+  );
 }
