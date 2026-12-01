@@ -10,7 +10,9 @@ import { posts } from "../data/posts";
 import { projects } from "../data/projects";
 import { BlogPage } from "../features/blog/BlogPage";
 import { HomePage } from "../features/home/HomePage";
+import { ProjectDetails } from "../features/projects/ProjectDetails";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
+import { validateProjectSearch } from "../features/projects/projectSearch";
 import { MemberCard } from "../ui/MemberCard";
 import { Layout } from "./Layout";
 
@@ -114,8 +116,23 @@ function MemberPage() {
 const projectsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/projects",
-  component: ProjectsPage,
+  validateSearch: validateProjectSearch,
+  component: ProjectsRoute,
 });
+
+function ProjectsRoute() {
+  const search = projectsRoute.useSearch();
+  const navigate = projectsRoute.useNavigate();
+
+  return (
+    <ProjectsPage
+      search={search}
+      onSearchChange={(next) => {
+        void navigate({ search: next });
+      }}
+    />
+  );
+}
 
 const projectRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -125,35 +142,11 @@ const projectRoute = createRoute({
     if (!project) throw notFound();
     return project;
   },
-  component: ProjectDetails,
+  component: ProjectDetailsRoute,
 });
 
-function ProjectDetails() {
-  const project = projectRoute.useLoaderData();
-  const makers = members.filter((member) =>
-    project.makerIds.includes(member.id),
-  );
-  return (
-    <>
-      <Link to="/projects">بازگشت به پروژه‌ها</Link>
-      <h1>{project.title}</h1>
-      <p>{project.summary}</p>
-      {makers.length > 0 && (
-        <>
-          <h2>سازندگان پروژه</h2>
-          <ul>
-            {makers.map((maker) => (
-              <li key={maker.id}>
-                <Link to="/team/$slug" params={{ slug: maker.slug }}>
-                  {maker.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </>
-  );
+function ProjectDetailsRoute() {
+  return <ProjectDetails project={projectRoute.useLoaderData()} />;
 }
 
 const blogRoute = createRoute({
