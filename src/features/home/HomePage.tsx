@@ -30,7 +30,7 @@ export function HomePage() {
           <a className="home-primary" href="#featured-projects">
             دیدن پروژه‌های منتخب
           </a>
-          <a href="#team-contact">تماس با تیم</a>
+          <a href="#team-contact">تماس با اعضا</a>
         </div>
       </section>
 
@@ -87,15 +87,25 @@ export function HomePage() {
         aria-labelledby="team-contact"
       >
         <h2 id="team-contact" tabIndex={-1}>
-          تماس با تیم
+          تماس با اعضا
         </h2>
-        {team.contactEmail ? (
-          <a href={`mailto:${team.contactEmail}`}>
-            <bdi>{team.contactEmail}</bdi>
-          </a>
-        ) : (
-          <p>راه تماس عمومی تیم هنوز اعلام نشده است.</p>
-        )}
+        <ul className="tw:m-0 tw:mt-4 tw:grid tw:list-none tw:gap-4 tw:p-0 tw:md:grid-cols-2">
+          {members.map((member) => (
+            <li
+              key={member.id}
+              className="tw:min-w-0 tw:rounded-xl tw:bg-white tw:p-4"
+            >
+              <h3>{member.name}</h3>
+              {member.contactEmail ? (
+                <a href={`mailto:${member.contactEmail}`}>
+                  <bdi>{member.contactEmail}</bdi>
+                </a>
+              ) : (
+                <p>ایمیل عمومی هنوز اعلام نشده است.</p>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
