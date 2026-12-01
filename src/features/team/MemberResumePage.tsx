@@ -1,0 +1,135 @@
+import { Link } from "@tanstack/react-router";
+import type { Member } from "../../data/model";
+import { posts } from "../../data/posts";
+import { projects } from "../../data/projects";
+import "./resume.css";
+
+function HistorySection({
+  title,
+  entries,
+}: {
+  title: string;
+  entries: Member["experience"];
+}) {
+  if (entries.length === 0) return null;
+
+  return (
+    <section className="resume-section">
+      <h2>{title}</h2>
+      <ul className="resume-list">
+        {entries.map((entry) => (
+          <li key={`${entry.title}-${entry.period}`}>
+            <h3>{entry.title}</h3>
+            <p className="resume-period">{entry.period}</p>
+            <p>{entry.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function MemberResumePage({ member }: { member: Member }) {
+  const memberProjects = projects.filter((project) =>
+    project.makerIds.includes(member.id),
+  );
+  const memberPosts = posts.filter((post) => post.authorId === member.id);
+
+  return (
+    <div className="resume-page">
+      <Link className="resume-back" to="/team">
+        بازگشت به اعضا
+      </Link>
+
+      <div className="resume-layout">
+        <div className="resume-identity">
+          {member.avatar && (
+            <img className="resume-avatar" src={member.avatar} alt="" />
+          )}
+          {member.isSample && <p className="resume-sample">رزومهٔ نمونه</p>}
+          <h1>{member.name}</h1>
+          <p className="resume-role">{member.role}</p>
+
+          {(member.contactEmail || member.links.length > 0) && (
+            <section className="resume-contact">
+              <h2>راه‌های ارتباطی</h2>
+              <ul className="resume-list">
+                {member.contactEmail && (
+                  <li>
+                    <a href={`mailto:${member.contactEmail}`}>
+                      <bdi>{member.contactEmail}</bdi>
+                    </a>
+                  </li>
+                )}
+                {member.links.map((link) => (
+                  <li key={link.url}>
+                    <a href={link.url}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {member.pdfUrl && (
+            <a className="resume-download" href={member.pdfUrl} download>
+              {member.isSample
+                ? "دانلود رزومهٔ نمونه (PDF)"
+                : "دانلود رزومه (PDF)"}
+            </a>
+          )}
+        </div>
+
+        <div className="resume-content">
+          {member.bio && (
+            <section className="resume-section">
+              <h2>معرفی</h2>
+              <p>{member.bio}</p>
+            </section>
+          )}
+          {member.skills.length > 0 && (
+            <section className="resume-section">
+              <h2>مهارت‌ها</h2>
+              <ul className="resume-list resume-skills">
+                {member.skills.map((skill) => (
+                  <li key={skill}>
+                    <bdi>{skill}</bdi>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <HistorySection title="سوابق" entries={member.experience} />
+          <HistorySection title="آموزش" entries={member.education} />
+          {memberProjects.length > 0 && (
+            <section className="resume-section">
+              <h2>پروژه‌ها</h2>
+              <ul className="resume-list">
+                {memberProjects.map((project) => (
+                  <li key={project.id}>
+                    <Link to="/projects/$id" params={{ id: project.id }}>
+                      {project.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {memberPosts.length > 0 && (
+            <section className="resume-section">
+              <h2>نوشته‌ها</h2>
+              <ul className="resume-list">
+                {memberPosts.map((post) => (
+                  <li key={post.slug}>
+                    <Link to="/blog/$slug" params={{ slug: post.slug }}>
+                      {post.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

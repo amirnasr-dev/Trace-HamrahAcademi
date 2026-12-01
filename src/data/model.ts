@@ -14,6 +14,7 @@ export interface Member {
   experience: HistoryEntry[];
   education: HistoryEntry[];
   links: { label: string; url: string }[];
+  isSample?: boolean;
   contactEmail?: string;
   avatar?: string;
   pdfUrl?: string;

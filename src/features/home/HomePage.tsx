@@ -96,7 +96,7 @@ export function HomePage() {
               className="tw:min-w-0 tw:rounded-xl tw:bg-white tw:p-4"
             >
               <h3>{member.name}</h3>
-              {member.contactEmail ? (
+              {member.contactEmail && !member.isSample ? (
                 <a href={`mailto:${member.contactEmail}`}>
                   <bdi>{member.contactEmail}</bdi>
                 </a>
