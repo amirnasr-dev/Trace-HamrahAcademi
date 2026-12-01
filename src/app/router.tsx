@@ -13,6 +13,7 @@ import { HomePage } from "../features/home/HomePage";
 import { ProjectDetails } from "../features/projects/ProjectDetails";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { validateProjectSearch } from "../features/projects/projectSearch";
+import { MemberResumePage } from "../features/team/MemberResumePage";
 import { MemberCard } from "../ui/MemberCard";
 import { Layout } from "./Layout";
 
@@ -65,52 +66,11 @@ const memberRoute = createRoute({
     if (!member) throw notFound();
     return member;
   },
-  component: MemberPage,
+  component: MemberResumeRoute,
 });
 
-function MemberPage() {
-  const member = memberRoute.useLoaderData();
-  const memberProjects = projects.filter((project) =>
-    project.makerIds.includes(member.id),
-  );
-  const memberPosts = posts.filter((post) => post.authorId === member.id);
-
-  return (
-    <>
-      <Link to="/team">بازگشت به اعضا</Link>
-      <h1>{member.name}</h1>
-      <p className="role">{member.role}</p>
-      <p>{member.bio}</p>
-      {memberProjects.length > 0 && (
-        <>
-          <h2>پروژه‌ها</h2>
-          <ul>
-            {memberProjects.map((project) => (
-              <li key={project.id}>
-                <Link to="/projects/$id" params={{ id: project.id }}>
-                  {project.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {memberPosts.length > 0 && (
-        <>
-          <h2>نوشته‌ها</h2>
-          <ul>
-            {memberPosts.map((post) => (
-              <li key={post.slug}>
-                <Link to="/blog/$slug" params={{ slug: post.slug }}>
-                  {post.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </>
-  );
+function MemberResumeRoute() {
+  return <MemberResumePage member={memberRoute.useLoaderData()} />;
 }
 
 const projectsRoute = createRoute({
