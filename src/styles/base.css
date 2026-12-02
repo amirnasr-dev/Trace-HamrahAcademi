@@ -80,6 +80,10 @@ footer {
 }
 
 @media (max-width: 40rem) {
+  .bar {
+    position: relative;
+  }
+
   .nav-toggle {
     display: block;
   }
@@ -89,16 +93,25 @@ footer {
   }
 
   .site-nav {
-    flex-basis: 100%;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid #d9ded7;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 0.5rem 1rem rgb(24 37 34 / 15%);
   }
 
   .site-nav a {
     display: flex;
     align-items: center;
     min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
   }
 }
 

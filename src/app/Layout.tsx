@@ -35,6 +35,14 @@ export function Layout() {
       <header>
         <div
           className="container bar"
+          onBlur={(event) => {
+            if (
+              isMenuOpen &&
+              !event.currentTarget.contains(event.relatedTarget)
+            ) {
+              setIsMenuOpen(false);
+            }
+          }}
           onKeyDown={(event) => {
             if (
               event.key === "Escape" &&
