@@ -39,7 +39,7 @@ footer {
 }
 
 .bar,
-nav {
+.site-nav {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -56,15 +56,50 @@ nav {
   text-decoration: none;
 }
 
-nav a {
+.site-nav a {
   padding-block: .35rem;
   text-underline-offset: .4em;
   text-decoration: none;
 }
 
-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"] {
   text-decoration: underline;
   font-weight: bold;
+}
+
+.nav-toggle {
+  display: none;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid #145847;
+  border-radius: 0.5rem;
+  color: #145847;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-toggle[aria-expanded="false"] + .site-nav {
+    display: none;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
 }
 
 main {
