@@ -1,0 +1,60 @@
+import { Link } from "@tanstack/react-router";
+import { members } from "../../data/members";
+import type { Post } from "../../data/model";
+import { posts } from "../../data/posts";
+
+const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+export function PostDetails({ post }: { post: Post }) {
+  const author = members.find((member) => member.id === post.authorId);
+  const otherPosts = posts.filter((candidate) => candidate.slug !== post.slug);
+
+  return (
+    <>
+      <Link to="/blog">بازگشت به وبلاگ</Link>
+      <article>
+        <h1>{post.title}</h1>
+        {author && (
+          <p>
+            نویسنده{" "}
+            <Link to="/team/$slug" params={{ slug: author.slug }}>
+              {author.name}
+            </Link>
+          </p>
+        )}
+        <p>
+          <time dateTime={post.publishedAt}>
+            {dateFormatter.format(new Date(post.publishedAt))}
+          </time>
+        </p>
+        {post.tags.length > 0 && (
+          <ul aria-label="برچسب‌های نوشته">
+            {post.tags.map((tag) => (
+              <li key={tag}>
+                <bdi>{tag}</bdi>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p>{post.body}</p>
+      </article>
+      {otherPosts.length > 0 && (
+        <section aria-labelledby="other-posts">
+          <h2 id="other-posts">نوشته‌های دیگر</h2>
+          <ul>
+            {otherPosts.map((otherPost) => (
+              <li key={otherPost.slug}>
+                <Link to="/blog/$slug" params={{ slug: otherPost.slug }}>
+                  {otherPost.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
