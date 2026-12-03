@@ -1,3 +1,4 @@
+import { postsB } from "../content/b/posts";
 import type { Post } from "./model";
 
 export const posts: Post[] = [
@@ -10,13 +11,5 @@ export const posts: Post[] = [
     publishedAt: "2026-11-29",
     tags: ["react"],
   },
-  {
-    slug: "note-b",
-    title: "یادداشت نمونهٔ B",
-    summary: "نمونه‌ای برای بررسی پیوند به نویسندهٔ دوم.",
-    body: "این نوشتهٔ نمونه به عضو دوم وصل می‌شود تا مسیر هر دو نویسنده قابل بررسی باشد.",
-    authorId: "m-b",
-    publishedAt: "2026-11-29",
-    tags: ["typescript"],
-  },
+  ...postsB,
 ];
