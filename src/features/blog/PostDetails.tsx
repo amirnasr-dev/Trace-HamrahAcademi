@@ -11,6 +11,10 @@ const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
 export function PostDetails({ post }: { post: Post }) {
   const author = members.find((member) => member.id === post.authorId);
   const otherPosts = posts.filter((candidate) => candidate.slug !== post.slug);
+  const paragraphs = post.body
+    .split(/\r?\n(?:[^\S\r\n]*\r?\n)+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
 
   return (
     <>
@@ -39,7 +43,11 @@ export function PostDetails({ post }: { post: Post }) {
             ))}
           </ul>
         )}
-        <p>{post.body}</p>
+        <div className="post-body">
+          {paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
       </article>
       {otherPosts.length > 0 && (
         <section aria-labelledby="other-posts">
