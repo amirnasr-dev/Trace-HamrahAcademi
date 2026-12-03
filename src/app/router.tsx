@@ -9,6 +9,7 @@ import { members } from "../data/members";
 import { posts } from "../data/posts";
 import { projects } from "../data/projects";
 import { BlogPage } from "../features/blog/BlogPage";
+import { PostDetails } from "../features/blog/PostDetails";
 import { HomePage } from "../features/home/HomePage";
 import { ProjectDetails } from "../features/projects/ProjectDetails";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
@@ -123,27 +124,11 @@ const postRoute = createRoute({
     if (!post) throw notFound();
     return post;
   },
-  component: PostDetails,
+  component: PostDetailsRoute,
 });
 
-function PostDetails() {
-  const post = postRoute.useLoaderData();
-  const author = members.find((member) => member.id === post.authorId);
-  return (
-    <>
-      <Link to="/blog">بازگشت به وبلاگ</Link>
-      <h1>{post.title}</h1>
-      {author && (
-        <p>
-          نویسنده{" "}
-          <Link to="/team/$slug" params={{ slug: author.slug }}>
-            {author.name}
-          </Link>
-        </p>
-      )}
-      <p>{post.body}</p>
-    </>
-  );
+function PostDetailsRoute() {
+  return <PostDetails post={postRoute.useLoaderData()} />;
 }
 
 const routeTree = rootRoute.addChildren([
