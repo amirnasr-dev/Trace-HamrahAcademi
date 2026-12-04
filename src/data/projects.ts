@@ -1,3 +1,4 @@
+import { shopB } from "../content/b/shop";
 import type { Project } from "./model";
 
 export const projects: Project[] = [
@@ -25,16 +26,5 @@ export const projects: Project[] = [
     makerIds: ["m-a"],
     cover: null,
   },
-  {
-    id: "shop-b",
-    title: "فروشگاه نمونهٔ B",
-    summary: "نمونه‌ای برای نمایش پیوند فروشگاه به سازندهٔ آن.",
-    problem: "کاربر باید محتویات سبد خرید را یک‌جا ببیند.",
-    solution: "سبد خرید تعداد و خلاصهٔ محصولات انتخاب‌شده را نشان می‌دهد.",
-    tools: ["React"],
-    tags: ["react"],
-    lessons: "نمایش تعداد در کنار نام محصول، مرور سبد را ساده‌تر می‌کند.",
-    makerIds: ["m-b"],
-    cover: null,
-  },
+  shopB,
 ];
