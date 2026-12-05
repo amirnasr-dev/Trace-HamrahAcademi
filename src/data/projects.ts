@@ -1,3 +1,4 @@
+import { shopA } from "../content/a/shop";
 import type { Project } from "./model";
 
 export const projects: Project[] = [
@@ -13,18 +14,7 @@ export const projects: Project[] = [
     makerIds: ["m-a", "m-b"],
     cover: null,
   },
-  {
-    id: "shop-a",
-    title: "فروشگاه نمونهٔ A",
-    summary: "نمونه‌ای برای نمایش یک پروژهٔ تک‌نفره.",
-    problem: "کاربر باید بتواند محصول مورد نظرش را در فهرست پیدا کند.",
-    solution: "محصول‌ها در یک فهرست دسته‌بندی‌شده نمایش داده می‌شوند.",
-    tools: ["React"],
-    tags: ["react"],
-    lessons: "دسته‌بندی پیدا کردن محصول را ساده‌تر می‌کند.",
-    makerIds: ["m-a"],
-    cover: null,
-  },
+  shopA,
   {
     id: "shop-b",
     title: "فروشگاه نمونهٔ B",
