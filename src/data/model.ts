@@ -9,6 +9,7 @@ export interface Member {
   slug: string;
   name: string;
   role: string;
+  available: boolean;
   bio: string;
   skills: string[];
   experience: HistoryEntry[];

@@ -70,6 +70,9 @@ export function MemberResumePage({ member }: { member: Member }) {
             </section>
           )}
 
+          <p>
+            {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
+          </p>
           {member.pdfUrl && (
             <a className="resume-download" href={member.pdfUrl} download>
               {member.isSample
