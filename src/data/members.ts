@@ -6,6 +6,7 @@ export const members: Member[] = [
     slug: "member-a",
     name: "عضو نمونهٔ اول",
     role: "رابط کاربری و اعضا",
+    available: true,
     bio: "روی ساخت رابط‌های راست‌به‌چپ و اتصال اجزای مشترک سایت کار می‌کنم. در این رزومهٔ نمونه، تمرکز من روی خانه و مسیر معرفی اعضاست.",
     skills: ["React", "TypeScript", "Tailwind CSS"],
     experience: [
@@ -33,6 +34,7 @@ export const members: Member[] = [
     slug: "member-b",
     name: "عضو نمونهٔ دوم",
     role: "پروژه‌ها و وبلاگ",
+    available: true,
     bio: "روی نمایش داده، جست‌وجو و جزئیات پروژه‌ها کار می‌کنم. در این رزومهٔ نمونه، تمرکز من روی مسیر پروژه و نوشته و آزمودن رفتار آن‌هاست.",
     skills: ["TypeScript", "TanStack Router", "GitHub Actions"],
     experience: [

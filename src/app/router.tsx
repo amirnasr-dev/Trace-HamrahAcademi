@@ -36,7 +36,7 @@ function MemberList() {
   return (
     <ul className="members">
       {members.map((member) => (
-        <MemberCard key={member.id} member={member} />
+        <MemberCard key={member.id} member={member} showAvailability />
       ))}
     </ul>
   );
