@@ -14,6 +14,8 @@ import { HomePage } from "../features/home/HomePage";
 import { ProjectDetails } from "../features/projects/ProjectDetails";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { validateProjectSearch } from "../features/projects/projectSearch";
+import { AvailabilityFilter } from "../features/team/AvailabilityFilter.jsx";
+import { validateAvailabilitySearch } from "../features/team/availabilityFilter.js";
 import { MemberResumePage } from "../features/team/MemberResumePage";
 import { MemberCard } from "../ui/MemberCard";
 import { Layout } from "./Layout";
@@ -32,16 +34,6 @@ const rootRoute = createRootRoute({
   notFoundComponent: MissingPage,
 });
 
-function MemberList() {
-  return (
-    <ul className="members">
-      {members.map((member) => (
-        <MemberCard key={member.id} member={member} showAvailability />
-      ))}
-    </ul>
-  );
-}
-
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
@@ -51,13 +43,38 @@ const homeRoute = createRoute({
 const teamRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/team",
-  component: () => (
+  validateSearch: validateAvailabilitySearch,
+  component: TeamRoute,
+});
+
+function TeamRoute() {
+  const { available } = teamRoute.useSearch();
+  const navigate = teamRoute.useNavigate();
+  const visibleMembers = available
+    ? members.filter((member) => member.available)
+    : members;
+
+  return (
     <>
       <h1>اعضای تیم</h1>
-      <MemberList />
+      <AvailabilityFilter
+        checked={available === true}
+        onChange={(checked) => {
+          void navigate({ search: checked ? { available: true } : {} });
+        }}
+      />
+      {visibleMembers.length > 0 ? (
+        <ul className="members">
+          {visibleMembers.map((member) => (
+            <MemberCard key={member.id} member={member} showAvailability />
+          ))}
+        </ul>
+      ) : (
+        <p role="status">عضو آمادهٔ همکاری پیدا نشد.</p>
+      )}
     </>
-  ),
-});
+  );
+}
 
 const memberRoute = createRoute({
   getParentRoute: () => rootRoute,
