@@ -9,24 +9,27 @@ export function Layout() {
   const contentRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
-    function updatePage(moveFocus: boolean) {
+    function updatePage(moveFocus: boolean, hash = "") {
       const content = contentRef.current;
       const heading = content?.querySelector("h1");
       const title = heading?.textContent?.trim() || team.name;
       document.title = title === team.name ? title : `${title} | ${team.name}`;
 
       if (moveFocus) {
-        const target = heading ?? content;
+        const anchor = hash ? document.getElementById(hash) : null;
+        const target = content?.contains(anchor) ? anchor : heading ?? content;
         if (target) {
-          target.tabIndex = -1;
+          if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+            target.tabIndex = -1;
+          }
           target.focus({ preventScroll: true });
         }
       }
     }
 
     updatePage(false);
-    return router.subscribe("onRendered", ({ fromLocation, pathChanged }) => {
-      updatePage(Boolean(fromLocation && pathChanged));
+    return router.subscribe("onRendered", ({ fromLocation, pathChanged, toLocation }) => {
+      updatePage(Boolean(fromLocation && pathChanged), toLocation.hash);
     });
   }, [router]);
 
