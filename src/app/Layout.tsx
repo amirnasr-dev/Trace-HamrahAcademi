@@ -1,9 +1,37 @@
-import { Link, Outlet } from "@tanstack/react-router";
-import { useRef, useState, type MouseEvent } from "react";
+import { Link, Outlet, useRouter } from "@tanstack/react-router";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { team } from "../data/team";
 
 export function Layout() {
+  const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const contentRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    function updatePage(moveFocus: boolean, hash = "") {
+      const content = contentRef.current;
+      const heading = content?.querySelector("h1");
+      const title = heading?.textContent?.trim() || team.name;
+      document.title = title === team.name ? title : `${title} | ${team.name}`;
+
+      if (moveFocus) {
+        const anchor = hash ? document.getElementById(hash) : null;
+        const target = content?.contains(anchor) ? anchor : heading ?? content;
+        if (target) {
+          if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+            target.tabIndex = -1;
+          }
+          target.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    updatePage(false);
+    return router.subscribe("onRendered", ({ fromLocation, pathChanged, toLocation }) => {
+      updatePage(Boolean(fromLocation && pathChanged), toLocation.hash);
+    });
+  }, [router]);
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -55,7 +83,8 @@ export function Layout() {
           }}
         >
           <Link className="brand" to="/" onClick={handleNavigation}>
-            معرفی تیم
+            <span className="brand-mark" aria-hidden="true" />
+            {team.name}
           </Link>
           <button
             className="nav-toggle"
@@ -63,9 +92,10 @@ export function Layout() {
             ref={menuButtonRef}
             aria-expanded={isMenuOpen}
             aria-controls="primary-navigation"
+            aria-label="منو"
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            منو
+            <span className="nav-toggle-icon" aria-hidden="true" />
           </button>
           <nav
             id="primary-navigation"
@@ -89,9 +119,12 @@ export function Layout() {
               وبلاگ
             </Link>
           </nav>
+          <Link className="action action-outline header-contact" to="/" hash="team-contact">
+            <span aria-hidden="true">✉</span> تماس با اعضا
+          </Link>
         </div>
       </header>
-      <main className="container" id="content" tabIndex={-1}>
+      <main className="container" id="content" tabIndex={-1} ref={contentRef}>
         <Outlet />
       </main>
       <footer>

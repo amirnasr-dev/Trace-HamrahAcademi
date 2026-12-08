@@ -17,9 +17,9 @@ export function PostDetails({ post }: { post: Post }) {
     .filter(Boolean);
 
   return (
-    <>
+    <div className="post-details">
       <Link to="/blog">بازگشت به وبلاگ</Link>
-      <article>
+      <article className="post-article">
         <h1>{post.title}</h1>
         {author && (
           <p>
@@ -35,7 +35,7 @@ export function PostDetails({ post }: { post: Post }) {
           </time>
         </p>
         {post.tags.length > 0 && (
-          <ul aria-label="برچسب‌های نوشته">
+          <ul className="content-tags" aria-label="برچسب‌های نوشته">
             {post.tags.map((tag) => (
               <li key={tag}>
                 <bdi>{tag}</bdi>
@@ -63,6 +63,6 @@ export function PostDetails({ post }: { post: Post }) {
           </ul>
         </section>
       )}
-    </>
+    </div>
   );
 }

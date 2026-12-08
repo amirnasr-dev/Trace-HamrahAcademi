@@ -22,10 +22,11 @@ import { Layout } from "./Layout";
 
 function MissingPage() {
   return (
-    <>
+    <section className="missing-page">
+      <span className="missing-code" aria-hidden="true">۴۰۴</span>
       <h1>صفحه پیدا نشد</h1>
-      <Link to="/">بازگشت به خانه</Link>
-    </>
+      <Link className="action action-primary" to="/">بازگشت به خانه <span aria-hidden="true">←</span></Link>
+    </section>
   );
 }
 
@@ -56,7 +57,7 @@ function TeamRoute() {
     : members;
 
   return (
-    <>
+    <section className="team-page">
       <h1>اعضای تیم</h1>
       <AvailabilityFilter
         checked={isAvailabilityFilterOn}
@@ -73,7 +74,7 @@ function TeamRoute() {
       ) : (
         <p role="status">عضو آمادهٔ همکاری پیدا نشد.</p>
       )}
-    </>
+    </section>
   );
 }
 

@@ -14,7 +14,10 @@ export const shopB: Project = {
   lessons:
     "فروشگاه کاتالوگ را همیشه از مسیر /api/ می‌خواند. تنظیم مقصد این مسیر در هر محیط، اجرای همان کد را در توسعهٔ محلی، Docker و Vercel ممکن می‌کند.",
   makerIds: ["m-b"],
-  cover: null,
+  cover: {
+    src: "/brand/convention-storefront.png",
+    alt: "صفحهٔ واقعی Convention با جست‌وجوی محصول، منوی دسته‌بندی و معرفی فروشگاه",
+  },
   liveUrl: "https://convention-shop.vercel.app/",
   repoUrl: "https://github.com/YBN2004/convention-shop",
 };

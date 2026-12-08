@@ -4,7 +4,7 @@ import { PostCard } from "../../ui/PostCard";
 
 export function BlogPage() {
   return (
-    <>
+    <section className="blog-page">
       <h1>وبلاگ</h1>
       {posts.map((post) => {
         const author = members.find((member) => member.id === post.authorId);
@@ -12,6 +12,6 @@ export function BlogPage() {
           <PostCard key={post.slug} post={post} author={author} />
         ) : null;
       })}
-    </>
+    </section>
   );
 }

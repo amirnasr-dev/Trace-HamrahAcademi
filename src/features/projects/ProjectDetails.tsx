@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { members } from '../../data/members'
 import type { Project } from '../../data/model'
+import { ProjectVisual } from '../../ui/ProjectVisual'
 
 interface ProjectDetailsProps {
   project: Project
@@ -10,17 +11,31 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
   const makers = members.filter(member => project.makerIds.includes(member.id))
 
   return (
-    <>
-      <Link to="/projects">بازگشت به پروژه‌ها</Link>
-      <article>
+    <article className="project-details">
+      <Link className="back-link" to="/projects">بازگشت به پروژه‌ها</Link>
+      <div className="project-detail-hero">
+        <div>
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
-
-        <h2>مسئله</h2>
-        <p>{project.problem}</p>
-
-        <h2>راه‌حل</h2>
-        <p>{project.solution}</p>
+        {(project.liveUrl || project.repoUrl) && (
+          <div className="project-actions" aria-label="پیوندهای پروژه">
+            {project.liveUrl && <a className="action action-primary" href={project.liveUrl}><span aria-hidden="true">↗</span> نسخهٔ زنده</a>}
+            {project.repoUrl && <a className="action action-outline" href={project.repoUrl}>مخزن کد</a>}
+          </div>
+        )}
+        </div>
+        <ProjectVisual project={project} />
+      </div>
+      <div className="project-story">
+        <section>
+          <h2>مسئله</h2>
+          <p>{project.problem}</p>
+        </section>
+        <section>
+          <h2>راه‌حل</h2>
+          <p>{project.solution}</p>
+        </section>
+      </div>
 
         {project.tools.length > 0 && (
           <>
@@ -47,16 +62,6 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
           </>
         )}
 
-        {(project.liveUrl || project.repoUrl) && (
-          <>
-            <h2>پیوندهای پروژه</h2>
-            <ul>
-              {project.liveUrl && <li><a href={project.liveUrl}>نسخهٔ زنده</a></li>}
-              {project.repoUrl && <li><a href={project.repoUrl}>مخزن کد</a></li>}
-            </ul>
-          </>
-        )}
-      </article>
-    </>
+    </article>
   )
 }
