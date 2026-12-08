@@ -48,7 +48,7 @@ npm run build
 - در یک نسخهٔ تمیز از همان کامیت روی ویندوز، `npm ci`، `npm run check` و `npm run build` موفق بودند. سرور `npm run dev` صفحهٔ ورودی برنامه را با پاسخ HTTP 200 برگرداند.
 - در نسخهٔ محلی طراحی، جای خط طلایی هیرو، بارگذاری تصاویر پروژه‌ها، آیکن جهت و نمایش فوکوس لینک‌ها بررسی شد. [شرح بررسی‌ها در PR طراحی](https://github.com/amirnasr-dev/team-capstone/pull/25)
 - در Preview کامیت `bc52ed1`، Enter روی «تماس با اعضا» فوکوس را به عنوان بخش تماس برد و Tab بعدی به «فهرست اعضای تیم» رسید. [نتیجهٔ بازبینی Preview](https://github.com/amirnasr-dev/team-capstone/pull/25#pullrequestreview-6232815641)
-- پس از ادغام طراحی، CI شاخهٔ `main` روی کامیت `39b4ec4` موفق بود. فایل‌های ساخت روی دامنهٔ عمومی با خروجی محلی طراحی هم‌نام بودند و محتوای مخزن در کامیت ادغام و آخرین کامیت طراحی یکسان بود. [CI پس از ادغام](https://github.com/amirnasr-dev/team-capstone/actions/runs/47965388953)
+- پس از ادغام طراحی، CI شاخهٔ `main` روی کامیت `39b4ec4` موفق بود. فایل‌های ساخت روی دامنهٔ Production با خروجی محلی طراحی هم‌نام بودند و محتوای مخزن در کامیت ادغام و آخرین کامیت طراحی یکسان بود. [سایت Production](https://team-capstone.vercel.app/) · [جزئیات انتشار Production در Vercel](https://vercel.com/ybntrade-1826/team-capstone/6pLCZSLMtYWGk1uL9wmptpEJmjAM) · [کامیت ادغام](https://github.com/amirnasr-dev/team-capstone/commit/39b4ec46cb149526260af6064250c3c6692c9717) · [CI پس از ادغام](https://github.com/amirnasr-dev/team-capstone/actions/runs/47965388953)
 - در نسخهٔ عمومی، روشن‌کردن فیلتر اعضا `available=true` را به آدرس اضافه کرد و پس از رفرش روشن ماند. خاموش‌کردن، پارامتر را حذف کرد و مقدار `abc` فیلتر را خاموش گذاشت. چون دو عضو آماده‌اند، در هر حالت هر دو دیده شدند. [فهرست اعضا](https://team-capstone.vercel.app/team)
 - در نسخهٔ عمومی، Enter روی «تماس با اعضا» فوکوس را به عنوان بخش تماس برد و Tab بعدی به «فهرست اعضای تیم» رسید. ورود مستقیم به فهرست پروژه‌ها بدون ورود به Vercel نیز پاسخ HTTP 200 داد. [فهرست پروژه‌ها](https://team-capstone.vercel.app/projects)
 
@@ -60,5 +60,5 @@ npm run build
 
 ## موارد باز پیش از تحویل
 
-- تأیید خلاصهٔ سهم یاسر و افزودن لینک جزئیات Deployment به مدارک تحویل.
+- تأیید نسخهٔ به‌روز خلاصهٔ سهم یاسر.
 - جایگزینی اطلاعات نمونه، راه تماس و PDF هر عضو با محتوای تأییدشدهٔ خودش پس از آماده‌شدن.
