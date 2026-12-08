@@ -43,12 +43,31 @@ export function MemberResumePage({ member }: { member: Member }) {
 
       <div className="resume-layout">
         <div className="resume-identity">
-          {member.avatar && (
-            <img className="resume-avatar" src={member.avatar} alt="" />
+          <div className="resume-profile">
+            {member.avatar ? (
+              <img className="resume-avatar" src={member.avatar} alt="" />
+            ) : (
+              <span className="member-mark resume-avatar" aria-hidden="true">
+                {member.slug === "member-a" ? "۰۱" : "۰۲"}
+              </span>
+            )}
+            <div>
+              {member.isSample && <p className="resume-sample">رزومهٔ نمونه</p>}
+              <h1>{member.name}</h1>
+              <p className="resume-role">{member.role}</p>
+              <p className={member.available ? "availability" : "resume-unavailable"}>
+                {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
+              </p>
+            </div>
+          </div>
+          {member.pdfUrl && (
+            <a className="action action-primary resume-download" href={member.pdfUrl} download>
+              <span aria-hidden="true">↓</span>
+              {member.isSample
+                ? "دانلود رزومهٔ نمونه (PDF)"
+                : "دانلود رزومه (PDF)"}
+            </a>
           )}
-          {member.isSample && <p className="resume-sample">رزومهٔ نمونه</p>}
-          <h1>{member.name}</h1>
-          <p className="resume-role">{member.role}</p>
 
           {(member.contactEmail || member.links.length > 0) && (
             <section className="resume-contact">
@@ -70,16 +89,6 @@ export function MemberResumePage({ member }: { member: Member }) {
             </section>
           )}
 
-          <p>
-            {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
-          </p>
-          {member.pdfUrl && (
-            <a className="resume-download" href={member.pdfUrl} download>
-              {member.isSample
-                ? "دانلود رزومهٔ نمونه (PDF)"
-                : "دانلود رزومه (PDF)"}
-            </a>
-          )}
         </div>
 
         <div className="resume-content">

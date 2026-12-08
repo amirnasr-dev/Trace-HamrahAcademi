@@ -10,13 +10,20 @@ export function MemberCard({
 }) {
   return (
     <li className="member-card">
-      <h3>
-        <Link to="/team/$slug" params={{ slug: member.slug }}>
-          {member.name}
-        </Link>
-      </h3>
-      <p>{member.role}</p>
-      {showAvailability && member.available && <p>آمادهٔ همکاری</p>}
+      {member.avatar ? (
+        <img className="member-mark" src={member.avatar} alt="" />
+      ) : (
+        <span className="member-mark" aria-hidden="true">{member.slug === "member-a" ? "۰۱" : "۰۲"}</span>
+      )}
+      <div>
+        <h3>
+          <Link to="/team/$slug" params={{ slug: member.slug }}>
+            {member.name}
+          </Link>
+        </h3>
+        <p>{member.role}</p>
+        {showAvailability && member.available && <p className="availability">آمادهٔ همکاری</p>}
+      </div>
     </li>
   );
 }

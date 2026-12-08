@@ -18,42 +18,46 @@ const featuredPosts = team.featuredPostSlugs
   .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
 
 export function HomePage() {
-  return (
-    <div className="home tw:grid tw:gap-12">
-      <section
-        className="home-intro tw:px-5 tw:py-9 tw:sm:px-10 tw:sm:py-14"
-        aria-labelledby="home-title"
-      >
-        <h1 id="home-title">{team.name}</h1>
-        <p>{team.intro}</p>
-        <div className="home-actions tw:flex tw:flex-wrap tw:gap-3">
-          <a className="home-primary" href="#featured-projects">
-            دیدن پروژه‌های منتخب
-          </a>
-          <a href="#team-contact">تماس با اعضا</a>
-        </div>
-      </section>
+  const [titleStart, titleAccent, titleEnd] = team.name.split(/(پروژهٔ)/);
 
-      <section className="home-section" aria-labelledby="home-members">
-        <div className="home-section-heading">
-          <h2 id="home-members">اعضای تیم</h2>
-          <Link to="/team">فهرست اعضا</Link>
+  return (
+    <div className="home">
+      <section className="home-intro" aria-labelledby="home-title">
+        <div className="home-intro-copy">
+          <h1 id="home-title">{titleStart}<span>{titleAccent}</span>{titleEnd}</h1>
+          <p>دو توسعه‌دهنده، دو فروشگاه تمرینی و چهار یادداشت فنی.</p>
+          <div className="home-actions">
+            <a className="action action-primary" href="#featured-projects">
+              <span aria-hidden="true">←</span> دیدن پروژه‌ها
+            </a>
+            <a className="action action-outline" href="#team-contact">
+              <span aria-hidden="true">✉</span> تماس با اعضا
+            </a>
+          </div>
         </div>
-        <ul className="members">
-          {members.map((member) => (
-            <MemberCard key={member.id} member={member} />
-          ))}
-        </ul>
+        <div className="home-showcase-frame">
+          <img
+            className="home-showcase"
+            src="/brand/hero-storefronts.png"
+            alt="پیش‌نمایش فروشگاه‌های Convention و ناردونه"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+          />
+        </div>
       </section>
 
       <section className="home-section" aria-labelledby="featured-projects">
         <div className="home-section-heading">
-          <h2 id="featured-projects" tabIndex={-1}>
-            پروژه‌های منتخب
-          </h2>
-          <Link to="/projects">همهٔ پروژه‌ها</Link>
+          <div>
+            <p className="section-label">پروژه‌های منتخب</p>
+            <h2 id="featured-projects" tabIndex={-1}>نمونه‌هایی از دو پروژهٔ اصلی ما</h2>
+          </div>
+          <Link to="/projects">
+            همهٔ پروژه‌ها <span className="home-section-chevron" aria-hidden="true" />
+          </Link>
         </div>
-        <div className="home-cards tw:grid tw:gap-4 tw:md:grid-cols-2">
+        <div className="project-grid">
           {featuredProjects.map((project) => {
             const makers = members.filter((member) =>
               project.makerIds.includes(member.id),
@@ -65,10 +69,26 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="home-section" aria-labelledby="home-members">
+        <div className="home-section-heading">
+          <h2 id="home-members">اعضای تیم</h2>
+          <Link to="/team">
+            فهرست اعضا <span className="home-section-chevron" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="members">
+          {members.map((member) => (
+            <MemberCard key={member.id} member={member} />
+          ))}
+        </ul>
+      </section>
+
       <section className="home-section" aria-labelledby="featured-posts">
         <div className="home-section-heading">
           <h2 id="featured-posts">نوشته‌های منتخب</h2>
-          <Link to="/blog">همهٔ نوشته‌ها</Link>
+          <Link to="/blog">
+            همهٔ نوشته‌ها <span className="home-section-chevron" aria-hidden="true" />
+          </Link>
         </div>
         <div className="home-cards tw:grid tw:gap-4 tw:md:grid-cols-2">
           {featuredPosts.map((post) => {
@@ -83,17 +103,17 @@ export function HomePage() {
       </section>
 
       <section
-        className="home-contact tw:px-5 tw:py-6 tw:sm:px-8"
+        className="home-contact"
         aria-labelledby="team-contact"
       >
         <h2 id="team-contact" tabIndex={-1}>
           تماس با اعضا
         </h2>
-        <ul className="tw:m-0 tw:mt-4 tw:grid tw:list-none tw:gap-4 tw:p-0 tw:md:grid-cols-2">
+        <ul className="members">
           {members.map((member) => (
             <li
               key={member.id}
-              className="tw:min-w-0 tw:rounded-xl tw:bg-white tw:p-4"
+              className="member-card"
             >
               <h3>{member.name}</h3>
               {member.contactEmail && !member.isSample ? (

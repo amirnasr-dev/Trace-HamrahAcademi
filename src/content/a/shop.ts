@@ -14,7 +14,10 @@ export const shopA: Project = {
   lessons:
     "Docker اجرای محلی فروشگاه را ممکن می‌کند و GitHub Actions فرایند ساخت و انتشار روی Vercel را خودکار می‌کند.",
   makerIds: ["m-a"],
-  cover: null,
+  cover: {
+    src: "/brand/nardone-storefront.png",
+    alt: "صفحهٔ واقعی ناردونه با نوار جست‌وجو، دسته‌بندی‌ها و بنر میوهٔ تازه",
+  },
   liveUrl: "https://semver-shop.vercel.app/",
   repoUrl: "https://github.com/amirnasr-dev/semver-shop",
 };
