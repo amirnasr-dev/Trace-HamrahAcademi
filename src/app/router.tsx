@@ -25,7 +25,14 @@ function MissingPage() {
     <section className="missing-page">
       <span className="missing-code" aria-hidden="true">۴۰۴</span>
       <h1>صفحه پیدا نشد</h1>
-      <Link className="action action-primary" to="/">بازگشت به خانه <span aria-hidden="true">←</span></Link>
+      <div className="tw:flex tw:flex-wrap tw:justify-center tw:gap-2">
+        <Link className="action action-primary" to="/">
+          بازگشت به خانه <span aria-hidden="true">←</span>
+        </Link>
+        <Link className="action action-outline" to="/team">
+          اعضای تیم
+        </Link>
+      </div>
     </section>
   );
 }
