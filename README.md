@@ -1,6 +1,38 @@
 # تیم پروژهٔ پایانی
 
-## جدول سهم تغییر «آمادهٔ همکاری»
+پیش‌نویس تحویل برای بازبینی امیر و یاسر
+
+## معرفی تیم و پروژه
+
+امیر و یاسر یک پورتفولیوی مشترک فارسی ساخته‌اند. از صفحهٔ خانه می‌توان به معرفی اعضا، فروشگاه‌های ناردونه و Convention و یادداشت‌های فنی رسید. صفحهٔ هر عضو، پروژه‌ها و نوشته‌های او و لینک دریافت رزومه‌اش را نشان می‌دهد.
+
+[مخزن پروژه](https://github.com/amirnasr-dev/team-capstone) · [سایت عمومی](https://team-capstone.vercel.app/)
+
+## اجرای محلی
+
+در ریشهٔ مخزن با Node.js 24 اجرا کنید. پس از اجرای فرمان آخر، نشانی چاپ‌شده در ترمینال را باز کنید.
+
+```sh
+npm ci
+npm run dev
+```
+
+برای بررسی TypeScript و ساخت نسخهٔ آمادهٔ انتشار، در ترمینالی جدا اجرا کنید.
+
+```sh
+npm run check
+npm run build
+```
+
+## سهم اعضای تیم
+
+| هم‌تیمی | سهم | نمونهٔ PR |
+| --- | --- | --- |
+| امیر (A) | خانه و کارت‌های مشترک، قالب رزومه و دانلود PDF، منوی موبایل با کیبورد، معرفی ناردونه و نوشته‌های نقش A | [خانه](https://github.com/amirnasr-dev/team-capstone/pull/4)، [رزومه](https://github.com/amirnasr-dev/team-capstone/pull/9)، [منوی موبایل](https://github.com/amirnasr-dev/team-capstone/pull/11)، [معرفی ناردونه](https://github.com/amirnasr-dev/team-capstone/pull/17)، [نوشتهٔ اول](https://github.com/amirnasr-dev/team-capstone/pull/13)، [نوشتهٔ دوم](https://github.com/amirnasr-dev/team-capstone/pull/16) |
+| یاسر (B) | فهرست، جست‌وجو و فیلتر پروژه‌ها، جزئیات نوشته و محتوای نقش B، اتصال Convention، پیکربندی Docker و Vercel | [فیلتر پروژه‌ها](https://github.com/amirnasr-dev/team-capstone/pull/6)، [جزئیات نوشته](https://github.com/amirnasr-dev/team-capstone/pull/12)، [نوشته‌های B](https://github.com/amirnasr-dev/team-capstone/pull/14)، [Convention](https://github.com/amirnasr-dev/team-capstone/pull/19)، [Docker](https://github.com/amirnasr-dev/team-capstone/pull/7)، [Vercel](https://github.com/amirnasr-dev/team-capstone/pull/10) |
+| امیر (A) | به‌روزرسانی رابط کاربری، تصاویر پروژه‌ها و اصلاح فوکوس و جست‌وجو | [PR طراحی، شمارهٔ ۲۵](https://github.com/amirnasr-dev/team-capstone/pull/25) |
+
+### جدول سهم تغییر «آمادهٔ همکاری»
 
 | هم‌تیمی | سهم | پیوند PR |
 | --- | --- | --- |
@@ -8,4 +40,25 @@
 | یاسر | ساخت کنترل فیلتر و اعتبارسنجی پارامتر آدرس | [PR شمارهٔ ۲۳](https://github.com/amirnasr-dev/team-capstone/pull/23) |
 | امیر | اتصال فیلتر و وضعیت آدرس به فهرست اعضا | [PR شمارهٔ ۲۴](https://github.com/amirnasr-dev/team-capstone/pull/24) |
 
-[Issue شمارهٔ ۲۱ و آزمون‌های پذیرش](https://github.com/amirnasr-dev/team-capstone/issues/21)
+[گزارش آزمون نهایی و بسته‌شدن Issue شمارهٔ ۲۱](https://github.com/amirnasr-dev/team-capstone/issues/21#issuecomment-7521279592)
+
+## مدارک بررسی
+
+- روی کامیت `619c0a6`، نصب وابستگی‌ها، بررسی TypeScript و ساخت پروژه در GitHub Actions موفق بودند. [اجرای CI](https://github.com/amirnasr-dev/team-capstone/actions/runs/47955406391)
+- در یک نسخهٔ تمیز از همان کامیت روی ویندوز، `npm ci`، `npm run check` و `npm run build` موفق بودند. سرور `npm run dev` صفحهٔ ورودی برنامه را با پاسخ HTTP 200 برگرداند.
+- در نسخهٔ محلی طراحی، جای خط طلایی هیرو، بارگذاری تصاویر پروژه‌ها، آیکن جهت و نمایش فوکوس لینک‌ها بررسی شد. [شرح بررسی‌ها در PR طراحی](https://github.com/amirnasr-dev/team-capstone/pull/25)
+- در Preview کامیت `bc52ed1`، Enter روی «تماس با اعضا» فوکوس را به عنوان بخش تماس برد و Tab بعدی به «فهرست اعضای تیم» رسید. [نتیجهٔ بازبینی Preview](https://github.com/amirnasr-dev/team-capstone/pull/25#pullrequestreview-6232815641)
+- پس از ادغام طراحی، CI شاخهٔ `main` روی کامیت `39b4ec4` موفق بود. فایل‌های ساخت روی دامنهٔ عمومی با خروجی محلی طراحی هم‌نام بودند و محتوای مخزن در کامیت ادغام و آخرین کامیت طراحی یکسان بود. [CI پس از ادغام](https://github.com/amirnasr-dev/team-capstone/actions/runs/47965388953)
+- در نسخهٔ عمومی، روشن‌کردن فیلتر اعضا `available=true` را به آدرس اضافه کرد و پس از رفرش روشن ماند. خاموش‌کردن، پارامتر را حذف کرد و مقدار `abc` فیلتر را خاموش گذاشت. چون دو عضو آماده‌اند، در هر حالت هر دو دیده شدند. [فهرست اعضا](https://team-capstone.vercel.app/team)
+- در نسخهٔ عمومی، Enter روی «تماس با اعضا» فوکوس را به عنوان بخش تماس برد و Tab بعدی به «فهرست اعضای تیم» رسید. ورود مستقیم به فهرست پروژه‌ها بدون ورود به Vercel نیز پاسخ HTTP 200 داد. [فهرست پروژه‌ها](https://team-capstone.vercel.app/projects)
+
+## طراحی و استفاده از هوش مصنوعی
+
+طرح خانه بر اساس تصویر مرجع ارائه‌شده توسط امیر و تصاویر رابط دو فروشگاه شکل گرفت. در شاخهٔ طراحی، قلم عنوان‌ها یکان بخ ۳ و قلم متن ایران‌سنس X است.
+
+یادداشت‌های استفاده از هوش مصنوعی در فایل‌های `docs/ai/a.md` و `docs/ai/b.md` ثبت شده‌اند. Codex در پیاده‌سازی، اجرای بررسی‌های محلی و آماده‌کردن این پیش‌نویس کمک کرده است. [پیش‌نویس گزارش یکپارچه](./AI-USAGE.md) برای تأیید دو نفر آماده است و [راهنمای همکاری](./AGENTS.md) تقسیم مسئولیت و روال آزمون را توضیح می‌دهد.
+
+## موارد باز پیش از تحویل
+
+- تأیید خلاصهٔ سهم یاسر و افزودن لینک جزئیات Deployment به مدارک تحویل.
+- جایگزینی اطلاعات نمونه، راه تماس و PDF هر عضو با محتوای تأییدشدهٔ خودش پس از آماده‌شدن.
