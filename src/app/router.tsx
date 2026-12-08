@@ -50,7 +50,8 @@ const teamRoute = createRoute({
 function TeamRoute() {
   const { available } = teamRoute.useSearch();
   const navigate = teamRoute.useNavigate();
-  const visibleMembers = available
+  const isAvailabilityFilterOn = available === true;
+  const visibleMembers = isAvailabilityFilterOn
     ? members.filter((member) => member.available)
     : members;
 
@@ -58,7 +59,7 @@ function TeamRoute() {
     <>
       <h1>اعضای تیم</h1>
       <AvailabilityFilter
-        checked={available === true}
+        checked={isAvailabilityFilterOn}
         onChange={(checked) => {
           void navigate({ search: checked ? { available: true } : {} });
         }}
