@@ -2,13 +2,15 @@
 
 > دنبال نشانه های نقطه آغاز جدید
 
-پیش‌نویس تحویل برای بازبینی امیر و یاسر
-
 ## معرفی تیم و پروژه
 
 امیر و یاسر یک پورتفولیوی مشترک فارسی ساخته‌اند. از صفحهٔ خانه می‌توان به معرفی اعضا، فروشگاه‌های ناردونه و Convention و یادداشت‌های فنی رسید. صفحهٔ هر عضو، پروژه‌ها و نوشته‌های او و لینک دریافت رزومه‌اش را نشان می‌دهد.
 
-[مخزن پروژه](https://github.com/amirnasr-dev/team-capstone) · [سایت عمومی](https://team-capstone.vercel.app/)
+## نسخهٔ تحویل
+
+نسخهٔ عمومی تیم trace از کامیت `9272927` منتشر شده و CI شاخهٔ `main` برای همان کامیت پاس شده است. کامیت `e5ba34a` نتیجهٔ انتشار و آزمون‌ها را به مستندات مخزن اضافه کرد. [مخزن پروژه](https://github.com/amirnasr-dev/team-capstone) · [سایت عمومی](https://team-capstone.vercel.app/) · [کامیت نسخهٔ منتشرشده](https://github.com/amirnasr-dev/team-capstone/commit/92729271b780b66de92465f9f564f704ff13e599) · [انتشار Vercel](https://vercel.com/ybntrade-1826/team-capstone/DxBVcZXXFGsEf1sGcjMTXTbGHv71) · [CI نسخهٔ منتشرشده](https://github.com/amirnasr-dev/team-capstone/actions/runs/48414543342) · [گزارش تحویل](https://github.com/amirnasr-dev/team-capstone/pull/34)
+
+روی دامنهٔ عمومی، نام و شعار خانه، عکس پروژهٔ تیم، باز کردن مستقیم و رفرش هر سه پروژه و هر چهار نوشته و رفت‌وبرگشت میان نوشته‌ها و رزومهٔ نویسنده بررسی شدند. هر دو PDF از صفحهٔ عضو دانلود شدند و با فایل‌های کامیت تطبیق داشتند. مسیر PDF ناموجود پاسخ `404` داد. آزمون Docker مستندشده برای کامیت قبلی `05c27d6` است. [جزئیات آزمون‌ها](./docs/ai/b.md#مدرک-تحویل-کامیت-9272927)
 
 ## اجرای محلی
 
@@ -33,6 +35,7 @@ npm run build
 | امیر (A) | خانه و کارت‌های مشترک، قالب رزومه و دانلود PDF، منوی موبایل با کیبورد، معرفی ناردونه و نوشته‌های نقش A | [خانه](https://github.com/amirnasr-dev/team-capstone/pull/4)، [رزومه](https://github.com/amirnasr-dev/team-capstone/pull/9)، [منوی موبایل](https://github.com/amirnasr-dev/team-capstone/pull/11)، [معرفی ناردونه](https://github.com/amirnasr-dev/team-capstone/pull/17)، [نوشتهٔ اول](https://github.com/amirnasr-dev/team-capstone/pull/13)، [نوشتهٔ دوم](https://github.com/amirnasr-dev/team-capstone/pull/16) |
 | یاسر (B) | فهرست، جست‌وجو و فیلتر پروژه‌ها، جزئیات نوشته و محتوای نقش B، اتصال Convention، پیکربندی Docker و Vercel | [فیلتر پروژه‌ها](https://github.com/amirnasr-dev/team-capstone/pull/6)، [جزئیات نوشته](https://github.com/amirnasr-dev/team-capstone/pull/12)، [نوشته‌های B](https://github.com/amirnasr-dev/team-capstone/pull/14)، [Convention](https://github.com/amirnasr-dev/team-capstone/pull/19)، [Docker](https://github.com/amirnasr-dev/team-capstone/pull/7)، [Vercel](https://github.com/amirnasr-dev/team-capstone/pull/10) |
 | امیر (A) | به‌روزرسانی رابط کاربری، تصاویر پروژه‌ها و اصلاح فوکوس و جست‌وجو | [PR طراحی، شمارهٔ ۲۵](https://github.com/amirnasr-dev/team-capstone/pull/25) |
+| یاسر (B) | تکمیل پروفایل و رزومهٔ خودش، تعیین نام و شعار تیم، هماهنگی انتشار و ثبت آزمون‌های نسخهٔ عمومی | [پروفایل](https://github.com/amirnasr-dev/team-capstone/pull/31)، [نام و نشان تیم](https://github.com/amirnasr-dev/team-capstone/pull/33)، [گزارش تحویل](https://github.com/amirnasr-dev/team-capstone/pull/34) |
 
 ### جدول سهم تغییر «آمادهٔ همکاری»
 
@@ -44,7 +47,7 @@ npm run build
 
 [گزارش آزمون نهایی و بسته‌شدن Issue شمارهٔ ۲۱](https://github.com/amirnasr-dev/team-capstone/issues/21#issuecomment-7521279592)
 
-## مدارک بررسی
+## مدارک بررسی مراحل قبلی
 
 - روی کامیت `619c0a6`، نصب وابستگی‌ها، بررسی TypeScript و ساخت پروژه در GitHub Actions موفق بودند. [اجرای CI](https://github.com/amirnasr-dev/team-capstone/actions/runs/47955406391)
 - در یک نسخهٔ تمیز از همان کامیت روی ویندوز، `npm ci`، `npm run check` و `npm run build` موفق بودند. سرور `npm run dev` صفحهٔ ورودی برنامه را با پاسخ HTTP 200 برگرداند.
@@ -58,9 +61,4 @@ npm run build
 
 طرح خانه بر اساس تصویر مرجع ارائه‌شده توسط امیر و تصاویر رابط دو فروشگاه شکل گرفت. در شاخهٔ طراحی، قلم عنوان‌ها یکان بخ ۳ و قلم متن ایران‌سنس X است.
 
-یادداشت‌های استفاده از هوش مصنوعی در فایل‌های `docs/ai/a.md` و `docs/ai/b.md` ثبت شده‌اند. Codex در پیاده‌سازی، اجرای بررسی‌های محلی و آماده‌کردن این پیش‌نویس کمک کرده است. [پیش‌نویس گزارش یکپارچه](./AI-USAGE.md) برای تأیید دو نفر آماده است و [راهنمای همکاری](./AGENTS.md) تقسیم مسئولیت و روال آزمون را توضیح می‌دهد.
-
-## موارد باز پیش از تحویل
-
-- تأیید نسخهٔ به‌روز خلاصهٔ سهم یاسر.
-- جایگزینی اطلاعات نمونه، راه تماس و PDF هر عضو با محتوای تأییدشدهٔ خودش پس از آماده‌شدن.
+یادداشت‌های دو نقش در `docs/ai/a.md` و `docs/ai/b.md` ثبت شده‌اند. گزارش یکپارچه، تصمیم‌ها و بازبینی‌های اعضا و سهم Codex در پیاده‌سازی، انتشار، آزمون و مستندسازی را توضیح می‌دهد. [گزارش استفاده از هوش مصنوعی](./AI-USAGE.md) · [راهنمای همکاری](./AGENTS.md)
