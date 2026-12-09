@@ -75,7 +75,7 @@ function TeamRoute() {
       {visibleMembers.length > 0 ? (
         <ul className="members">
           {visibleMembers.map((member) => (
-            <MemberCard key={member.id} member={member} showAvailability />
+            <MemberCard key={member.id} member={member} showAvailability showSkills />
           ))}
         </ul>
       ) : (

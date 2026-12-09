@@ -24,6 +24,7 @@ export function HomePage() {
         <div className="home-intro-copy">
           <h1 id="home-title"><span>{team.name}</span></h1>
           <p>{team.intro}</p>
+          <p className="home-description">{team.description}</p>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
               <span aria-hidden="true">←</span> دیدن پروژه‌ها

@@ -51,6 +51,9 @@ body { margin: 0; }
 main { flex: 1; padding-block: clamp(2rem, 5vw, 4.5rem); }
 header { padding-block: .9rem; }
 footer { border-block-start: 1px solid var(--line); padding-block: 1.25rem; }
+.site-footer, .site-footer-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1.25rem; }
+.site-footer { justify-content: space-between; }
+.site-footer-links a { text-decoration: underline; text-underline-offset: .2em; }
 h1, h2, h3, p { margin: 0 0 .75rem; }
 h1, h2, h3 { font-family: var(--heading-font); font-weight: 700; }
 h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.3; }

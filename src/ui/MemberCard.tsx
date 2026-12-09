@@ -4,9 +4,11 @@ import type { Member } from "../data/model";
 export function MemberCard({
   member,
   showAvailability = false,
+  showSkills = false,
 }: {
   member: Member;
   showAvailability?: boolean;
+  showSkills?: boolean;
 }) {
   return (
     <li className="member-card">
@@ -22,6 +24,13 @@ export function MemberCard({
           </Link>
         </h3>
         <p className="member-card-role">{member.role}</p>
+        {showSkills && member.skills.length > 0 && (
+          <ul className="content-tags" aria-label={`مهارت‌های ${member.name}`}>
+            {member.skills.slice(0, 3).map((skill) => (
+              <li key={skill}><bdi>{skill}</bdi></li>
+            ))}
+          </ul>
+        )}
         {showAvailability && member.available && <p className="availability">آمادهٔ همکاری</p>}
       </div>
     </li>

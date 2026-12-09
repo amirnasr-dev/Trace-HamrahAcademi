@@ -22,7 +22,7 @@ export const projects: Project[] = [
       src: "/brand/trace-team-site.png",
       alt: "تصویر صفحهٔ خانهٔ وب‌سایت تیم، همراه با پیش‌نمایش دو فروشگاه",
     },
-    repoUrl: "https://github.com/amirnasr-dev/team-capstone",
+    repoUrl: team.repoUrl,
   },
   shopA,
   shopB,
