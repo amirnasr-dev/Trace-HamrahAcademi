@@ -47,12 +47,23 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="home-section" aria-labelledby="home-members">
+        <div className="home-section-heading">
+          <h2 id="home-members">اعضای تیم</h2>
+          <Link to="/team">
+            فهرست اعضا <span className="home-section-chevron" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="members">
+          {members.map((member) => (
+            <MemberCard key={member.id} member={member} />
+          ))}
+        </ul>
+      </section>
+
       <section className="home-section" aria-labelledby="featured-projects">
         <div className="home-section-heading">
-          <div>
-            <p className="section-label">پروژه‌های منتخب</p>
-            <h2 id="featured-projects" tabIndex={-1}>نمونه‌هایی از دو پروژهٔ اصلی ما</h2>
-          </div>
+          <h2 id="featured-projects" tabIndex={-1}>پروژه‌های منتخب</h2>
           <Link to="/projects">
             همهٔ پروژه‌ها <span className="home-section-chevron" aria-hidden="true" />
           </Link>
@@ -67,20 +78,6 @@ export function HomePage() {
             );
           })}
         </div>
-      </section>
-
-      <section className="home-section" aria-labelledby="home-members">
-        <div className="home-section-heading">
-          <h2 id="home-members">اعضای تیم</h2>
-          <Link to="/team">
-            فهرست اعضا <span className="home-section-chevron" aria-hidden="true" />
-          </Link>
-        </div>
-        <ul className="members">
-          {members.map((member) => (
-            <MemberCard key={member.id} member={member} />
-          ))}
-        </ul>
       </section>
 
       <section className="home-section" aria-labelledby="featured-posts">
@@ -110,18 +107,21 @@ export function HomePage() {
           تماس با اعضا
         </h2>
         <ul className="members">
-          {members.map((member) => (
-            <li
-              key={member.id}
-              className="member-card"
-            >
-              <h3>{member.name}</h3>
-              {member.contactEmail && !member.isSample ? (
-                <a href={`mailto:${member.contactEmail}`}>
-                  <bdi>{member.contactEmail}</bdi>
+          {members.map(({ id, name, contactEmail, contactPhone, isSample }) => (
+            <li key={id} className="member-card">
+              <h3>{name}</h3>
+              {!isSample && contactEmail && (
+                <a href={`mailto:${contactEmail}`}>
+                  <bdi>{contactEmail}</bdi>
                 </a>
-              ) : (
-                <p>ایمیل عمومی هنوز اعلام نشده است.</p>
+              )}
+              {!isSample && contactPhone && (
+                <a href={`tel:${contactPhone}`}>
+                  تلفن <bdi dir="ltr">{contactPhone}</bdi>
+                </a>
+              )}
+              {(isSample || (!contactEmail && !contactPhone)) && (
+                <p>راه تماس عمومی هنوز اعلام نشده است.</p>
               )}
             </li>
           ))}

@@ -11,7 +11,7 @@
 }
 .home-intro-copy h1 { font-size: clamp(2.1rem, 4.15vw, 4.2rem); margin-block-end: .8rem; }
 .home-intro-copy h1 span { color: var(--sage-strong); }
-.home-intro-copy h1::after, .section-label::before { content: ""; display: block; inline-size: 2.4rem; block-size: 2px; background: var(--gold); }
+.home-intro-copy h1::after { content: ""; display: block; inline-size: 2.4rem; block-size: 2px; background: var(--gold); }
 .home-intro-copy h1::after { margin-block-start: .7rem; }
 .home-intro-copy p { font-size: clamp(1rem, 1.65vw, 1.5rem); max-inline-size: 30ch; }
 .home-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1.45rem; }
@@ -57,9 +57,11 @@
   transform: rotate(45deg);
 }
 .home-section-heading h2, .home-contact h2 { margin-block-end: 0; }
-.section-label { display: flex; gap: .5rem; align-items: center; color: var(--gold); font-size: .88rem; margin-block-end: .35rem; }
+.home-section .member-card .member-mark { align-self: center; inline-size: clamp(4rem, 6vw, 4.75rem); }
+.home-section .member-card-copy { justify-content: center; }
 .home-contact { border-block-start: 1px solid var(--line); padding-block-start: 1rem; overflow-wrap: anywhere; }
 .home-contact .member-card { display: block; }
+.home-contact .member-card > a { display: block; inline-size: fit-content; }
 .home-contact p { margin-block-start: .4rem; }
 @media (max-width: 46rem) {
   .home-intro { grid-template-columns: minmax(0, 1fr); gap: .85rem; background-position: center bottom; }

@@ -15,13 +15,13 @@ export function MemberCard({
       ) : (
         <span className="member-mark" aria-hidden="true">{member.slug === "member-a" ? "۰۱" : "۰۲"}</span>
       )}
-      <div>
+      <div className="member-card-copy">
         <h3>
           <Link to="/team/$slug" params={{ slug: member.slug }}>
             {member.name}
           </Link>
         </h3>
-        <p>{member.role}</p>
+        <p className="member-card-role">{member.role}</p>
         {showAvailability && member.available && <p className="availability">آمادهٔ همکاری</p>}
       </div>
     </li>

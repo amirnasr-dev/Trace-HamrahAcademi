@@ -20,7 +20,7 @@ function HistorySection({
         {entries.map((entry) => (
           <li key={`${entry.title}-${entry.period}`}>
             <h3>{entry.title}</h3>
-            <p className="resume-period">{entry.period}</p>
+            {entry.period && <p className="resume-period">{entry.period}</p>}
             <p>{entry.description}</p>
           </li>
         ))}
@@ -51,25 +51,33 @@ export function MemberResumePage({ member }: { member: Member }) {
                 {member.slug === "member-a" ? "۰۱" : "۰۲"}
               </span>
             )}
-            <div>
-              {member.isSample && <p className="resume-sample">رزومهٔ نمونه</p>}
-              <h1>{member.name}</h1>
+            <div className="resume-profile-copy">
+              <h1 className={member.isSample ? "resume-sample-name" : undefined}>{member.name}</h1>
               <p className="resume-role">{member.role}</p>
               <p className={member.available ? "availability" : "resume-unavailable"}>
                 {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
               </p>
             </div>
           </div>
-          {member.pdfUrl && (
+          {member.pdfUrl ? (
             <a className="action action-primary resume-download" href={member.pdfUrl} download>
               <span aria-hidden="true">↓</span>
               {member.isSample
                 ? "دانلود رزومهٔ نمونه (PDF)"
                 : "دانلود رزومه (PDF)"}
             </a>
+          ) : !member.isSample && (
+            <button
+              className="action action-primary resume-download"
+              type="button"
+              onClick={() => window.print()}
+            >
+              <span aria-hidden="true">↓</span>
+              ذخیرهٔ رزومه به‌صورت PDF
+            </button>
           )}
 
-          {(member.contactEmail || member.links.length > 0) && (
+          {(member.contactEmail || member.contactPhone || member.links.length > 0) && (
             <section className="resume-contact">
               <h2>راه‌های ارتباطی</h2>
               <ul className="resume-list">
@@ -77,6 +85,13 @@ export function MemberResumePage({ member }: { member: Member }) {
                   <li>
                     <a href={`mailto:${member.contactEmail}`}>
                       <bdi>{member.contactEmail}</bdi>
+                    </a>
+                  </li>
+                )}
+                {member.contactPhone && (
+                  <li>
+                    <a href={`tel:${member.contactPhone}`}>
+                      تلفن <bdi dir="ltr">{member.contactPhone}</bdi>
                     </a>
                   </li>
                 )}
