@@ -17,6 +17,7 @@ export interface Member {
   links: { label: string; url: string }[];
   isSample?: boolean;
   contactEmail?: string;
+  contactPhone?: string;
   avatar?: string;
   pdfUrl?: string;
 }
