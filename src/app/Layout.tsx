@@ -1,5 +1,6 @@
 import { Link, Outlet, useRouter } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { members } from "../data/members";
 import { team } from "../data/team";
 
 export function Layout() {
@@ -128,8 +129,17 @@ export function Layout() {
         <Outlet />
       </main>
       <footer>
-        <div className="container">
-          <Link to="/team">فهرست اعضای تیم</Link>
+        <div className="container site-footer">
+          <strong>{team.name}</strong>
+          <nav className="site-footer-links" aria-label="پیوندهای فوتر">
+            <Link to="/team">فهرست اعضای تیم</Link>
+            {members.map(({ id, name, contactEmail, isSample }) =>
+              !isSample && contactEmail ? (
+                <a key={id} href={`mailto:${contactEmail}`}>ایمیل {name}</a>
+              ) : null,
+            )}
+            <a href={team.repoUrl}>مخزن GitHub</a>
+          </nav>
         </div>
       </footer>
     </>
