@@ -8,9 +8,9 @@
 
 ## نسخهٔ تحویل
 
-نسخهٔ عمومی تیم trace از کامیت `9272927` منتشر شده و CI شاخهٔ `main` برای همان کامیت پاس شده است. کامیت `e5ba34a` نتیجهٔ انتشار و آزمون‌ها را به مستندات مخزن اضافه کرد. [مخزن پروژه](https://github.com/amirnasr-dev/team-capstone) · [سایت عمومی](https://team-capstone.vercel.app/) · [کامیت نسخهٔ منتشرشده](https://github.com/amirnasr-dev/team-capstone/commit/92729271b780b66de92465f9f564f704ff13e599) · [انتشار Vercel](https://vercel.com/ybntrade-1826/team-capstone/DxBVcZXXFGsEf1sGcjMTXTbGHv71) · [CI نسخهٔ منتشرشده](https://github.com/amirnasr-dev/team-capstone/actions/runs/48414543342) · [گزارش تحویل](https://github.com/amirnasr-dev/team-capstone/pull/34)
+نسخهٔ عمومی تیم trace از کامیت `a02da0f` منتشر شده و CI شاخهٔ `main` برای همان کامیت پاس شده است. [مخزن پروژه](https://github.com/amirnasr-dev/Trace-HamrahAcademi) · [سایت عمومی](https://team-capstone.vercel.app/) · [کامیت نسخهٔ منتشرشده](https://github.com/amirnasr-dev/Trace-HamrahAcademi/commit/a02da0f830bf8cac308d520ec87993660632be5c) · [انتشار Vercel](https://vercel.com/ybntrade-1826/team-capstone/2B6Yxvjo6cd8DMr5GTLTzXET3wyc) · [CI نسخهٔ منتشرشده](https://github.com/amirnasr-dev/Trace-HamrahAcademi/actions/runs/48431116446)
 
-روی دامنهٔ عمومی، نام و شعار خانه، عکس پروژهٔ تیم، باز کردن مستقیم و رفرش هر سه پروژه و هر چهار نوشته و رفت‌وبرگشت میان نوشته‌ها و رزومهٔ نویسنده بررسی شدند. هر دو PDF از صفحهٔ عضو دانلود شدند و با فایل‌های کامیت تطبیق داشتند. مسیر PDF ناموجود پاسخ `404` داد. آزمون Docker همین کامیت `9272927` هم با تصاویر پایهٔ رسمی Docker در Amazon ECR موفق بود. [جزئیات آزمون‌ها](./docs/ai/b.md#مدرک-تحویل-کامیت-9272927)
+روی دامنهٔ عمومی، معرفی خانه، فوتر، مهارت‌های کارت اعضا و ماندگاری فیلتر «آمادهٔ همکاری» پس از رفرش بررسی شدند. Docker همین کامیت با تصاویر پایهٔ رسمی Docker از Amazon ECR ساخته شد. در کانتینر، باز کردن مستقیم و رفرش Convention و یکی از نوشته‌ها موفق بود. هر دو PDF با فایل‌های کامیت یکسان بودند و مسیر PDF ناموجود پاسخ `404` داد. [جزئیات آزمون‌ها](./docs/ai/b.md#مدرک-تحویل-کامیت-a02da0f)
 
 ## اجرای محلی
 
