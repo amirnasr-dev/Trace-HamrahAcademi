@@ -18,14 +18,12 @@ const featuredPosts = team.featuredPostSlugs
   .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
 
 export function HomePage() {
-  const [titleStart, titleAccent, titleEnd] = team.name.split(/(پروژهٔ)/);
-
   return (
     <div className="home">
       <section className="home-intro" aria-labelledby="home-title">
         <div className="home-intro-copy">
-          <h1 id="home-title">{titleStart}<span>{titleAccent}</span>{titleEnd}</h1>
-          <p>دو توسعه‌دهنده، دو فروشگاه تمرینی و چهار یادداشت فنی.</p>
+          <h1 id="home-title"><span>{team.name}</span></h1>
+          <p>{team.intro}</p>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
               <span aria-hidden="true">←</span> دیدن پروژه‌ها

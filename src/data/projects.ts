@@ -1,11 +1,12 @@
 import { shopA } from "../content/a/shop";
 import { shopB } from "../content/b/shop";
 import type { Project } from "./model";
+import { team } from "./team";
 
 export const projects: Project[] = [
   {
     id: "team-site",
-    title: "وب‌سایت تیم پروژهٔ پایانی",
+    title: `وب‌سایت ${team.name}`,
     summary:
       "سایت مشترک امیر و یاسر رزومه‌های تیم، دو فروشگاه تمرینی و چهار یادداشت فنی را معرفی می‌کند.",
     problem:
@@ -17,7 +18,10 @@ export const projects: Project[] = [
     lessons:
       "نگه داشتن فیلترها در نشانی صفحه باعث می‌شود همان نتیجه بعد از رفرش یا باز کردن لینک در تب تازه دیده شود. روی پیش‌نمایش Vercel، باز کردن مستقیم صفحه را جدا از کلیک روی لینک داخل سایت آزمودیم تا رفرش مسیرها هم بررسی شود.",
     makerIds: ["m-a", "m-b"],
-    cover: null,
+    cover: {
+      src: "/brand/trace-team-site.png",
+      alt: "تصویر صفحهٔ خانهٔ وب‌سایت تیم، همراه با پیش‌نمایش دو فروشگاه",
+    },
     repoUrl: "https://github.com/amirnasr-dev/team-capstone",
   },
   shopA,

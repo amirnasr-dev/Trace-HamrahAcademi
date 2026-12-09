@@ -6,9 +6,8 @@ interface Team {
 }
 
 export const team: Team = {
-  name: "تیم پروژهٔ پایانی",
-  intro:
-    "این تیم دونفره یک وب‌سایت با React و TypeScript می‌سازد و تصمیم‌های فنی پروژه را در یادداشت‌ها توضیح می‌دهد.",
+  name: "تیم trace",
+  intro: "دنبال نشانه های نقطه آغاز جدید",
   featuredProjectIds: ["shop-a", "shop-b"],
   featuredPostSlugs: ["note-a", "note-b"],
 };
