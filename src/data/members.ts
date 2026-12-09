@@ -65,6 +65,7 @@ export const members: Member[] = [
     contactEmail: "amirnasr.dev@gmail.com",
     contactPhone: "09215497764",
     avatar: "/media/a/avatar.jpg",
+    pdfUrl: "/resumes/a.pdf",
   },
   {
     id: "m-b",
