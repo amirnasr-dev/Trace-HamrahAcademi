@@ -70,29 +70,51 @@ export const members: Member[] = [
   {
     id: "m-b",
     slug: "member-b",
-    name: "عضو نمونهٔ دوم",
-    role: "پروژه‌ها و وبلاگ",
+    name: "یاسر بختیاری",
+    role: "توسعه‌دهندهٔ فرانت‌اند",
     available: true,
-    bio: "روی نمایش داده، جست‌وجو و جزئیات پروژه‌ها کار می‌کنم. در این رزومهٔ نمونه، تمرکز من روی مسیر پروژه و نوشته و آزمودن رفتار آن‌هاست.",
-    skills: ["TypeScript", "TanStack Router", "GitHub Actions"],
+    bio: "فارغ‌التحصیل بوت‌کمپ فرانت‌اند آکادمی همراه اول هستم. کارم در وب را با WordPress شروع کردم و حالا روی توسعهٔ فرانت‌اند تمرکز دارم. به یادگیری مستقل، حل مسئله و همکاری در پروژه‌های تیمی علاقه دارم.",
+    skills: [
+      "HTML و CSS (متوسط)",
+      "JavaScript (مبتدی)",
+      "TypeScript (مبتدی)",
+      "React (مبتدی)",
+      "Git و GitHub (مبتدی)",
+      "WordPress",
+      "زبان انگلیسی (B2)",
+    ],
     experience: [
       {
-        title: "ساخت فهرست و فیلتر پروژه‌ها",
-        period: "پاییز ۱۴۰۵",
-        description:
-          "اتصال جست‌وجو و فیلتر سازنده به دادهٔ پروژه و بررسی نتیجه بعد از رفرش.",
+        title: "توسعه‌دهندهٔ WordPress",
+        period: "آبان ۱۴۰۳ تا اسفند ۱۴۰۴",
+        description: "Yarasite",
       },
     ],
     education: [
       {
-        title: "کارگاه توسعهٔ برنامهٔ وب",
-        period: "تابستان ۱۴۰۵",
-        description: "تمرین مسیریابی، مدیریت داده و ساخت خودکار پروژه.",
+        title: "بوت‌کمپ توسعهٔ فرانت‌اند",
+        period: "",
+        description: "آکادمی همراه اول",
+      },
+      {
+        title: "دوره‌های توسعهٔ وب",
+        period: "",
+        description:
+          "Git و GitHub در مکتب‌خونه، HTML و CSS در سبزلرن، JavaScript، TypeScript و React در Scrimba.",
+      },
+      {
+        title: "دیپلم ریاضی و فیزیک",
+        period: "",
+        description: "",
       },
     ],
-    links: [{ label: "نمونهٔ لینک حرفه‌ای", url: "https://example.org/" }],
-    isSample: true,
-    contactEmail: "member-b@example.test",
+    links: [
+      { label: "GitHub", url: "https://github.com/YBN2004" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/yaser-bakhtiyari-8407152a1/" },
+    ],
+    contactEmail: "yaser.b.n.2004@gmail.com",
+    contactPhone: "09930391418",
+    avatar: "/media/b/avatar.jpg",
     pdfUrl: "/resumes/b.pdf",
   },
 ];
