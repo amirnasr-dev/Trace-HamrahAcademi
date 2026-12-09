@@ -35,6 +35,7 @@ npm run build
 | امیر (A) | خانه و کارت‌های مشترک، قالب رزومه و دانلود PDF، منوی موبایل با کیبورد، معرفی ناردونه و نوشته‌های نقش A | [خانه](https://github.com/amirnasr-dev/team-capstone/pull/4)، [رزومه](https://github.com/amirnasr-dev/team-capstone/pull/9)، [منوی موبایل](https://github.com/amirnasr-dev/team-capstone/pull/11)، [معرفی ناردونه](https://github.com/amirnasr-dev/team-capstone/pull/17)، [نوشتهٔ اول](https://github.com/amirnasr-dev/team-capstone/pull/13)، [نوشتهٔ دوم](https://github.com/amirnasr-dev/team-capstone/pull/16) |
 | یاسر (B) | فهرست، جست‌وجو و فیلتر پروژه‌ها، جزئیات نوشته و محتوای نقش B، اتصال Convention، پیکربندی Docker و Vercel | [فیلتر پروژه‌ها](https://github.com/amirnasr-dev/team-capstone/pull/6)، [جزئیات نوشته](https://github.com/amirnasr-dev/team-capstone/pull/12)، [نوشته‌های B](https://github.com/amirnasr-dev/team-capstone/pull/14)، [Convention](https://github.com/amirnasr-dev/team-capstone/pull/19)، [Docker](https://github.com/amirnasr-dev/team-capstone/pull/7)، [Vercel](https://github.com/amirnasr-dev/team-capstone/pull/10) |
 | امیر (A) | به‌روزرسانی رابط کاربری، تصاویر پروژه‌ها و اصلاح فوکوس و جست‌وجو | [PR طراحی، شمارهٔ ۲۵](https://github.com/amirnasr-dev/team-capstone/pull/25) |
+| امیر (A) | تکمیل پروفایل، راه تماس، دانلود مستقیم رزومه و تنظیم چیدمان خانه، اعضا و منو | [PR شمارهٔ ۳۰](https://github.com/amirnasr-dev/team-capstone/pull/30) |
 | یاسر (B) | تکمیل پروفایل و رزومهٔ خودش، تعیین نام و شعار تیم، هماهنگی انتشار و ثبت آزمون‌های نسخهٔ عمومی | [پروفایل](https://github.com/amirnasr-dev/team-capstone/pull/31)، [نام و نشان تیم](https://github.com/amirnasr-dev/team-capstone/pull/33)، [گزارش تحویل](https://github.com/amirnasr-dev/team-capstone/pull/34) |
 
 ### جدول سهم تغییر «آمادهٔ همکاری»
@@ -56,6 +57,8 @@ npm run build
 - پس از ادغام طراحی، CI شاخهٔ `main` روی کامیت `39b4ec4` موفق بود. فایل‌های ساخت روی دامنهٔ Production با خروجی محلی طراحی هم‌نام بودند و محتوای مخزن در کامیت ادغام و آخرین کامیت طراحی یکسان بود. [سایت Production](https://team-capstone.vercel.app/) · [جزئیات انتشار Production در Vercel](https://vercel.com/ybntrade-1826/team-capstone/6pLCZSLMtYWGk1uL9wmptpEJmjAM) · [کامیت ادغام](https://github.com/amirnasr-dev/team-capstone/commit/39b4ec46cb149526260af6064250c3c6692c9717) · [CI پس از ادغام](https://github.com/amirnasr-dev/team-capstone/actions/runs/47965388953)
 - در نسخهٔ عمومی، روشن‌کردن فیلتر اعضا `available=true` را به آدرس اضافه کرد و پس از رفرش روشن ماند. خاموش‌کردن، پارامتر را حذف کرد و مقدار `abc` فیلتر را خاموش گذاشت. چون دو عضو آماده‌اند، در هر حالت هر دو دیده شدند. [فهرست اعضا](https://team-capstone.vercel.app/team)
 - در نسخهٔ عمومی، Enter روی «تماس با اعضا» فوکوس را به عنوان بخش تماس برد و Tab بعدی به «فهرست اعضای تیم» رسید. ورود مستقیم به فهرست پروژه‌ها بدون ورود به Vercel نیز پاسخ HTTP 200 داد. [فهرست پروژه‌ها](https://team-capstone.vercel.app/projects)
+
+- تغییرات پروفایل و چیدمان امیر با کامیت `7d1f8c5` وارد `main` شدند. پس از بازبینی، دانلود مستقیم PDF از پروفایل در مرورگر محلی انجام شد و فایل دانلودشده با فایل مخزن تطبیق داشت. در سایت عمومی، لینک دانلود در مرورگر دیده شد و پروفایل و PDF پاسخ HTTP `200` دادند. هش PDF عمومی با فایل تأییدشده یکسان بود. [ادغام PR ۳۰](https://github.com/amirnasr-dev/team-capstone/commit/7d1f8c5) · [پروفایل عمومی امیر](https://team-capstone.vercel.app/team/member-a)
 
 ## طراحی و استفاده از هوش مصنوعی
 
