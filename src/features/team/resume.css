@@ -1,9 +1,12 @@
 .resume-page { max-inline-size: 72rem; margin-inline: auto; overflow-wrap: anywhere; }
-.resume-back { display: inline-block; margin-block-end: 1.25rem; }
 .resume-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .resume-identity { container-type: inline-size; display: flex; flex-direction: column; align-items: flex-start; }
 .resume-profile { display: flex; align-items: flex-start; gap: clamp(.85rem, 2vw, 1.25rem); }
 .resume-profile .resume-avatar { display: inline-grid; place-items: center; align-self: flex-end; flex-shrink: 0; inline-size: clamp(6.5rem, 10vw, 8.25rem); block-size: auto; aspect-ratio: 1; border-radius: .85rem; object-fit: cover; }
+@container (max-width: 17.5rem) {
+  .resume-profile { flex-direction: column; max-inline-size: 100%; }
+  .resume-profile .resume-avatar { align-self: flex-start; }
+}
 .resume-profile-copy { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; min-inline-size: 0; }
 .resume-profile-copy .availability, .resume-profile-copy .resume-unavailable { margin-block: auto 0; }
 .resume-profile-copy .resume-role { margin-block-end: .45rem; }
@@ -11,8 +14,16 @@
 .resume-identity .resume-sample-name { font-size: clamp(1.1rem, 7.5cqi, 2.7rem); white-space: nowrap; }
 .resume-role, .resume-period { color: var(--muted); }
 .resume-period { font-size: .86rem; }
-.resume-contact { margin-block: 1rem; }
-.resume-contact h2 { font-size: 1rem; }
+.resume-contact { margin-block: 1rem; inline-size: min(100%, 22rem); border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+.resume-contact h2 { font-size: 1.2rem; margin-block-end: .25rem; }
+.resume-contact .resume-list, .resume-section .resume-list:has(a) { gap: 0; }
+.resume-contact a { gap: .4rem; max-inline-size: 100%; }
+.resume-contact bdi { min-inline-size: 0; }
+.resume-contact a[href^="https:"]::after { content: "↗"; }
+.resume-section .resume-list a { gap: .5rem; }
+.resume-section .resume-list a::after { content: "←"; }
+.resume-section p { line-height: 2; }
+.resume-section .resume-period { margin-block-end: .25rem; }
 .resume-download { inline-size: min(100%, 22rem); margin-block-start: 8px; }
 .resume-content { display: grid; gap: 1.5rem; }
 .resume-section h2 { display: flex; align-items: center; gap: .65rem; font-size: 1.28rem; margin-block-end: .7rem; }
@@ -20,7 +31,6 @@
 .resume-section h3 { margin: 0; }
 .resume-list { display: grid; gap: .6rem; list-style: none; padding: 0; margin: 0; }
 .resume-skills { display: flex; flex-wrap: wrap; }
-.resume-skills li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
 @media print {
   body:has(.resume-page) {
     --canvas: #fff;

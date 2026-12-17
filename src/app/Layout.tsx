@@ -1,10 +1,11 @@
-import { Link, Outlet, useRouter } from "@tanstack/react-router";
+import { Link, Outlet, useLocation, useRouter } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { members } from "../data/members";
 import { team } from "../data/team";
 
 export function Layout() {
   const router = useRouter();
+  const onHomePage = useLocation({ select: (location) => location.pathname === "/" });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const contentRef = useRef<HTMLElement>(null);
@@ -54,6 +55,18 @@ export function Layout() {
     }
 
     closeMenu();
+  }
+
+  function contactLink(mobile: boolean) {
+    const props = {
+      className: mobile ? "nav-contact" : "action action-outline header-contact",
+      onClick: handleNavigation,
+      children: <>{!mobile && <span aria-hidden="true">✉</span>} تماس با اعضا</>,
+    };
+    // Native fragments can refocus the contact section even on repeat visits.
+    return onHomePage
+      ? <a href="#team-contact" {...props} />
+      : <Link to="/" hash="team-contact" {...props} />;
   }
 
   return (
@@ -119,10 +132,9 @@ export function Layout() {
             <Link to="/blog" onClick={handleNavigation}>
               وبلاگ
             </Link>
+            {contactLink(true)}
           </nav>
-          <Link className="action action-outline header-contact" to="/" hash="team-contact">
-            <span aria-hidden="true">✉</span> تماس با اعضا
-          </Link>
+          {contactLink(false)}
         </div>
       </header>
       <main className="container" id="content" tabIndex={-1} ref={contentRef}>

@@ -3,34 +3,34 @@ import type { Member, Project } from "../data/model";
 import { ProjectVisual } from "./ProjectVisual";
 
 interface ProjectCardProps {
+  heading?: "h2" | "h3";
   project: Project;
   makers: readonly Member[];
 }
 
-export function ProjectCard({ project, makers }: ProjectCardProps) {
+export function ProjectCard({ heading: Heading = "h2", project, makers }: ProjectCardProps) {
   return (
     <article className="project-card">
       <ProjectVisual project={project} />
       <div className="project-card-copy">
-        <h2>
+        <Heading>
           <Link to="/projects/$id" params={{ id: project.id }}>
             {project.title}
           </Link>
-        </h2>
+        </Heading>
         <p>{project.summary}</p>
-        <ul className="content-meta" aria-label="سازندگان پروژه">
+        <div className="content-meta">
+          <span>{makers.length > 1 ? "سازندگان" : "سازنده"}</span>
           {makers.map((maker) => (
-            <li key={maker.id}>
-              <Link to="/team/$slug" params={{ slug: maker.slug }}>
-                {maker.name}
-              </Link>
-            </li>
+            <Link key={maker.id} to="/team/$slug" params={{ slug: maker.slug }}>
+              {maker.name}
+            </Link>
           ))}
-        </ul>
+        </div>
         {project.tags.length > 0 && (
           <ul className="content-tags" aria-label="برچسب‌های پروژه">
             {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
+              <li key={tag}><bdi>{tag}</bdi></li>
             ))}
           </ul>
         )}
@@ -41,7 +41,7 @@ export function ProjectCard({ project, makers }: ProjectCardProps) {
             </a>
           )}
           <Link
-            className="action action-outline"
+            className={project.liveUrl ? "action action-outline" : "action action-primary"}
             to="/projects/$id"
             params={{ id: project.id }}
             aria-label={`جزئیات پروژهٔ ${project.title}`}

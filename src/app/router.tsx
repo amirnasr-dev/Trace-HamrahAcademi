@@ -66,16 +66,21 @@ function TeamRoute() {
   return (
     <section className="team-page">
       <h1>اعضای تیم</h1>
-      <AvailabilityFilter
-        checked={isAvailabilityFilterOn}
-        onChange={(checked) => {
-          void navigate({ search: checked ? { available: true } : {} });
-        }}
-      />
+      <div className="team-tools">
+        <AvailabilityFilter
+          checked={isAvailabilityFilterOn}
+          onChange={(checked) => {
+            void navigate({ search: checked ? { available: true } : {} });
+          }}
+        />
+        <span role="status">
+          {visibleMembers.length > 0 && `${visibleMembers.length.toLocaleString("fa-IR")} عضو`}
+        </span>
+      </div>
       {visibleMembers.length > 0 ? (
         <ul className="members">
           {visibleMembers.map((member) => (
-            <MemberCard key={member.id} member={member} showAvailability showSkills />
+            <MemberCard key={member.id} member={member} heading="h2" showAvailability showSkills />
           ))}
         </ul>
       ) : (
