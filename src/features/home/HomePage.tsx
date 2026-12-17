@@ -55,7 +55,7 @@ export function HomePage() {
         </div>
         <ul className="members">
           {members.map((member) => (
-            <MemberCard key={member.id} member={member} />
+            <MemberCard heading="h3" key={member.id} member={member} />
           ))}
         </ul>
       </section>
@@ -73,7 +73,7 @@ export function HomePage() {
               project.makerIds.includes(member.id),
             );
             return (
-              <ProjectCard key={project.id} project={project} makers={makers} />
+              <ProjectCard heading="h3" key={project.id} project={project} makers={makers} />
             );
           })}
         </div>
@@ -92,7 +92,7 @@ export function HomePage() {
               (member) => member.id === post.authorId,
             );
             return author ? (
-              <PostCard key={post.slug} post={post} author={author} />
+              <PostCard heading="h3" key={post.slug} post={post} author={author} />
             ) : null;
           })}
         </div>
