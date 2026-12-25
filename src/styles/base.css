@@ -294,7 +294,7 @@ main h1::after { content: ""; display: block; inline-size: 100%; block-size: 2px
 
 @container masthead (max-width: 62rem) {
   .bar { position: relative; gap: .5rem; }
-  .brand-group { margin-inline-end: auto; }
+  .brand-group { flex-direction: row-reverse; justify-content: flex-end; margin-inline-end: auto; }
   .header-divider { display: block; inline-size: 1px; block-size: 24px; flex: none; background: var(--gold); }
   .mobile-theme { display: flex; align-items: center; gap: .5rem; flex: none; }
   .header-actions { display: none; }
