@@ -47,7 +47,8 @@
   --availability-icon: #c2d1b3;
   --hero-glow: #253b31;
   --menu-shadow: #0008;
-  --header-glass: rgb(25 29 31 / 92%);
+  --header-glass: rgb(25 29 31 / 82%);
+  --header-action-ink: #e5eeda;
   --card-radius: .95rem;
   --card-padding: clamp(1rem, 2vw, 1.5rem);
   --target: 2.75rem;
@@ -75,9 +76,12 @@
   --availability-icon: #30472d;
   --hero-glow: #dce8d7;
   --menu-shadow: #263d3026;
-  --header-glass: rgb(255 252 246 / 92%);
+  --header-glass: rgb(255 252 246 / 82%);
+  --header-action-ink: #213720;
 }
 
+:root { scrollbar-width: none; }
+:root::-webkit-scrollbar { display: none; }
 * { box-sizing: border-box; }
 ::selection { background: var(--primary-bg); color: var(--primary-ink); }
 body { margin: 0; }
@@ -300,16 +304,17 @@ main h1::after { content: ""; display: block; inline-size: 100%; block-size: 2px
     inset-block-start: 0;
     z-index: 4;
     background: var(--surface);
-    border-block-end: 1px solid var(--line);
+    border-block-end: 1px solid var(--control-line);
     box-shadow: 0 .4rem 1.5rem var(--menu-shadow);
   }
+  header .action.theme-toggle, header .action.language-toggle { color: var(--header-action-ink); }
   :root[data-header-too-tall] { scroll-padding-block-start: 0; }
   :root[data-header-too-tall] header { position: static; }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     header {
       background: var(--header-glass);
-      -webkit-backdrop-filter: blur(16px) saturate(115%);
-      backdrop-filter: blur(16px) saturate(115%);
+      -webkit-backdrop-filter: blur(10px) saturate(115%);
+      backdrop-filter: blur(10px) saturate(115%);
     }
   }
   @media (forced-colors: active) {
