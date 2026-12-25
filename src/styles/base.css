@@ -251,7 +251,7 @@ a:hover { color: var(--ink); }
 .team-tools [role="status"], .projects-page [role="status"] { color: var(--muted); font-size: .95rem; }
 .team-page .members { margin-block: var(--space-16) 0; }
 .team-page h1, .blog-page h1, .projects-page h1 { margin-block-end: var(--space-24); }
-main h1::after { content: ""; display: block; inline-size: 100%; block-size: 2px; margin-block-start: var(--space-8); background: var(--gold); }
+.home-intro h1::after, .team-page h1::after, .projects-page h1::after, .blog-page h1::after { content: ""; display: block; inline-size: 100%; block-size: 2px; margin-block-start: var(--space-8); background: var(--gold); }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
 .project-card { display: flex; flex-direction: column; gap: var(--space-16); }
