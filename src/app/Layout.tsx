@@ -13,8 +13,33 @@ export function Layout() {
   const currentTeam = localizeTeam(language);
   const onHomePage = useLocation({ select: (location) => location.pathname === "/" });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const contentRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    function updateHeaderHeight() {
+      if (header) {
+        const height = header.getBoundingClientRect().height;
+        document.documentElement.style.setProperty("--site-header-height", `${height}px`);
+        document.documentElement.toggleAttribute("data-header-too-tall", height > window.innerHeight * 0.4);
+      }
+    }
+
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    window.addEventListener("resize", updateHeaderHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateHeaderHeight);
+      document.documentElement.style.removeProperty("--site-header-height");
+      document.documentElement.removeAttribute("data-header-too-tall");
+    };
+  }, []);
 
   useLayoutEffect(() => {
     function updatePage(moveFocus: boolean, hash = "") {
@@ -80,7 +105,7 @@ export function Layout() {
       <a className="skip-link" href="#content">
         {t.skipContent}
       </a>
-      <header dir="rtl">
+      <header dir="rtl" ref={headerRef}>
         <div
           className="container bar"
           onBlur={(event) => {
