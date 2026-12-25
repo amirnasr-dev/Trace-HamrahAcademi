@@ -107,7 +107,6 @@ export function Layout() {
               <span className="brand-mark" aria-hidden="true" />
               <bdi>{currentTeam.name}</bdi>
             </Link>
-            <span className="header-divider" aria-hidden="true" />
             <button
               className="nav-toggle"
               type="button"
