@@ -1,6 +1,6 @@
 import { formatNumber, useLanguage } from "../../i18n/messages";
 import { localizeMember, localizePost, localizeProject } from "../../i18n/content";
-import { ArrowLeftIcon, ArrowUpRightIcon, CaretRightIcon, CircleIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, ArrowUpRightIcon, CaretRightIcon, CircleIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member } from "../../data/model";
 import { posts } from "../../data/posts";
@@ -67,7 +67,7 @@ export function MemberResumePage({ member: sourceMember }: { member: Member }) {
           </div>
           {member.pdfUrl ? (
             <a className="action action-primary resume-download" href={member.pdfUrl} download>
-              <DownloadSimpleIcon aria-hidden="true" />
+              <DownloadSimpleIcon aria-hidden="true" weight="bold" />
               {member.isSample
                 ? t.sampleResume
                 : t.downloadResume}
@@ -78,7 +78,7 @@ export function MemberResumePage({ member: sourceMember }: { member: Member }) {
               type="button"
               onClick={() => window.print()}
             >
-              <DownloadSimpleIcon aria-hidden="true" />
+              <DownloadSimpleIcon aria-hidden="true" weight="bold" />
               {t.printResume}
             </button>
           )}
@@ -143,7 +143,7 @@ export function MemberResumePage({ member: sourceMember }: { member: Member }) {
                 {memberProjects.map((project) => (
                   <li key={project.id}>
                     <Link to="/projects/$id" params={{ id: project.id }}>
-                      {localizeProject(project, language).title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+                      {localizeProject(project, language).title} <CaretLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}
@@ -157,7 +157,7 @@ export function MemberResumePage({ member: sourceMember }: { member: Member }) {
                 {memberPosts.map((post) => (
                   <li key={post.slug}>
                     <Link to="/blog/$slug" params={{ slug: post.slug }}>
-                      {localizePost(post, language).title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+                      {localizePost(post, language).title} <CaretLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}

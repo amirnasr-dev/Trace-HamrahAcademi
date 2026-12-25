@@ -1,6 +1,6 @@
 import { formatDate, useLanguage } from "../../i18n/messages";
 import { localizeMember, localizePost } from "../../i18n/content";
-import { ArrowLeftIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { members } from "../../data/members";
 import type { Post } from "../../data/model";
@@ -25,7 +25,7 @@ export function PostDetails({ post: sourcePost }: { post: Post }) {
           <p>
             {t.author}{" "}
             <Link to="/team/$slug" params={{ slug: author.slug }}>
-              {localizeMember(author, language).name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
+              {localizeMember(author, language).name} <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon meta-chevron" />
             </Link>
           </p>
         )}
@@ -56,7 +56,7 @@ export function PostDetails({ post: sourcePost }: { post: Post }) {
             {otherPosts.map((otherPost) => (
               <li key={otherPost.slug}>
                 <Link to="/blog/$slug" params={{ slug: otherPost.slug }}>
-                  <ArrowLeftIcon aria-hidden="true" className="direction-icon" /> {localizePost(otherPost, language).title}
+                  <CaretLeftIcon aria-hidden="true" className="direction-icon" /> {localizePost(otherPost, language).title}
                 </Link>
               </li>
             ))}

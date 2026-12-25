@@ -19,14 +19,14 @@ export function PostCard({ heading: Heading = "h2", post: sourcePost, author }: 
         <Link to="/blog/$slug" params={{ slug: post.slug }}>
           {post.title}
         </Link>
-        <CaretLeftIcon aria-hidden="true" className="direction-icon post-chevron" />
+        <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon post-chevron" />
       </Heading>
       <p>{post.summary}</p>
       <div className="content-meta">
         <span>
           {t.author}{" "}
           <Link to="/team/$slug" params={{ slug: author.slug }}>
-            {localizeMember(author, language).name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
+            {localizeMember(author, language).name} <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon meta-chevron" />
           </Link>
         </span>
         <time dateTime={post.publishedAt}>

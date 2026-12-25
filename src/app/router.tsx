@@ -1,5 +1,5 @@
 import { formatNumber, useLanguage } from "../i18n/messages";
-import { ArrowLeftIcon } from "@phosphor-icons/react";
+import { CaretRightIcon } from "@phosphor-icons/react";
 import {
   createRootRoute,
   createRoute,
@@ -30,7 +30,7 @@ function MissingPage() {
       <h1>{t.missing}</h1>
       <div className="missing-actions tw:flex tw:flex-wrap tw:justify-center">
         <Link className="action action-primary" to="/">
-          {t.backHome} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+          {t.backHome} <CaretRightIcon aria-hidden="true" weight="bold" className="direction-icon" />
         </Link>
         <Link className="action action-outline" to="/team">
           {t.teamMembers}

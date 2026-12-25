@@ -24,7 +24,7 @@ export function ProjectDetails({ project: sourceProject }: ProjectDetailsProps) 
         <p>{project.summary}</p>
         {(project.liveUrl || project.repoUrl) && (
           <div className="project-actions" aria-label={t.projectLinks}>
-            {project.liveUrl && <a className="action action-primary" href={project.liveUrl}><ArrowUpRightIcon aria-hidden="true" /> {t.live}</a>}
+            {project.liveUrl && <a className="action action-primary" href={project.liveUrl}><ArrowUpRightIcon aria-hidden="true" weight="bold" /> {t.live}</a>}
             {project.repoUrl && <a className="action action-outline" href={project.repoUrl}>{t.sourceCode}</a>}
           </div>
         )}

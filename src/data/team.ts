@@ -9,8 +9,8 @@ interface Team {
 
 export const team: Team = {
   name: "تیم trace",
-  intro: "دنبال نشانه های نقطه آغاز جدید",
-  description: "امیر و یاسر، دو توسعه‌دهندهٔ فرانت‌اند، پروژه‌ها و تجربه‌های ساخت آن‌ها را در این پورتفولیو به اشتراک می‌گذارند.",
+  intro: "ردپای یک شروع تازه",
+  description: "پروژه‌های فرانت‌اند امیر و یاسر",
   repoUrl: "https://github.com/amirnasr-dev/Trace-HamrahAcademi",
   featuredProjectIds: ["shop-a", "shop-b"],
   featuredPostSlugs: ["note-a", "note-b"],

@@ -4,8 +4,8 @@ import { team } from "../data/team";
 
 const teamEnglish = {
   name: "Team Trace",
-  intro: "Following the traces of a new beginning",
-  description: "Amir and Yaser are two front-end developers sharing their projects and the experience of building them in this portfolio.",
+  intro: "Tracing a new beginning",
+  description: "Front-end projects by Amir and Yaser",
 };
 
 type MemberText = Pick<Member, "name" | "role" | "bio" | "skills" | "experience" | "education">;

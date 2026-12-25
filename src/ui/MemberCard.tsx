@@ -33,7 +33,7 @@ export function MemberCard({
         <p className="member-card-role">{member.role}</p>
         {showAvailability && member.available && <p className="availability"><CircleIcon aria-hidden="true" className="availability-icon" weight="fill" />{t.available}</p>}
       </div>
-      <CaretLeftIcon aria-hidden="true" className="direction-icon card-chevron" />
+      <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon card-chevron" />
       {showSkills && member.skills.length > 0 && (
         <ul className="content-tags" aria-label={`${t.skillsOf} ${member.name}`}>
           {member.skills.slice(0, 3).map((skill) => (

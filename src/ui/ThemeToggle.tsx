@@ -17,7 +17,7 @@ export function ThemeToggle() {
       title={label}
       onClick={toggleTheme}
     >
-      {isLight ? <MoonIcon aria-hidden="true" size={21} /> : <SunIcon aria-hidden="true" size={21} />}
+      {isLight ? <MoonIcon aria-hidden="true" weight="bold" size={21} /> : <SunIcon aria-hidden="true" weight="bold" size={21} />}
     </button>
   );
 }

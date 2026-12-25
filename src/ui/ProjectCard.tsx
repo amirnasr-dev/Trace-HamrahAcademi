@@ -28,7 +28,7 @@ export function ProjectCard({ heading: Heading = "h2", project: sourceProject, m
           <span>{makers.length > 1 ? t.makers : t.maker}</span>
           {makers.map((maker) => (
             <Link key={maker.id} to="/team/$slug" params={{ slug: maker.slug }}>
-              {localizeMember(maker, language).name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
+              {localizeMember(maker, language).name} <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon meta-chevron" />
             </Link>
           ))}
         </div>
@@ -42,7 +42,7 @@ export function ProjectCard({ heading: Heading = "h2", project: sourceProject, m
         <div className="project-actions">
           {project.liveUrl && (
             <a className="action action-primary" href={project.liveUrl} aria-label={`${t.liveOf} ${project.title}`}>
-              <ArrowUpRightIcon aria-hidden="true" /> {t.live}
+              <ArrowUpRightIcon aria-hidden="true" weight="bold" /> {t.live}
             </a>
           )}
           <Link

@@ -30,7 +30,7 @@
 .resume-section .resume-list a { gap: var(--space-8); }
 .resume-section p { font-size: var(--type-body-large); line-height: var(--type-body-large-line); }
 .resume-section .resume-period { font-size: var(--type-body-medium); line-height: var(--type-body-medium-line); margin-block-end: var(--space-4); }
-.resume-download { inline-size: min(100%, 22rem); margin-block-start: var(--space-8); }
+.resume-download { inline-size: min(100%, 22rem); margin-block-start: var(--space-16); }
 .resume-content { display: grid; gap: var(--space-24); }
 .resume-section h2 { display: flex; align-items: center; gap: var(--space-8); font-size: var(--type-title-large); line-height: var(--type-title-large-line); margin-block-end: var(--space-12); }
 .resume-section h2::before { content: ""; inline-size: 1.65rem; block-size: 2px; background: var(--gold); }

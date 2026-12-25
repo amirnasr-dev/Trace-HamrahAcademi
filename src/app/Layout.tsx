@@ -1,3 +1,4 @@
+import { BrandMark } from "../ui/BrandMark";
 import { useLanguage } from "../i18n/messages";
 import { localizeMember, localizeTeam } from "../i18n/content";
 import { LanguageToggle } from "../ui/LanguageToggle";
@@ -11,6 +12,11 @@ export function Layout() {
   const router = useRouter();
   const { language, t } = useLanguage();
   const currentTeam = localizeTeam(language);
+  const footerEmails = members.map((member) => localizeMember(member, language)).map(({ id, name, contactEmail, isSample }) =>
+    !isSample && contactEmail ? (
+      <a key={id} href={`mailto:${contactEmail}`}>{t.email} {name}</a>
+    ) : null,
+  );
   const onHomePage = useLocation({ select: (location) => location.pathname === "/" });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -88,11 +94,11 @@ export function Layout() {
     closeMenu();
   }
 
-  function contactLink(mobile: boolean) {
+  function contactLink() {
     const props = {
-      className: mobile ? "nav-contact" : "action action-outline header-contact",
+      className: "action action-outline header-contact",
       onClick: handleNavigation,
-      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} <bdi>{t.contact}</bdi></>,
+      children: <><EnvelopeSimpleIcon aria-hidden="true" weight="bold" /> <bdi>{t.contact}</bdi></>,
     };
     // Native fragments can refocus the contact section even on repeat visits.
     return onHomePage
@@ -128,9 +134,9 @@ export function Layout() {
           }}
         >
           <div className="brand-group">
-            <Link className="brand" to="/" onClick={handleNavigation}>
-              <span className="brand-mark" aria-hidden="true" />
-              <bdi>{currentTeam.name}</bdi>
+            <Link className="brand" aria-label="Trace" to="/" onClick={handleNavigation}>
+              <BrandMark />
+              <bdi>Trace</bdi>
             </Link>
             <button
               className="nav-toggle"
@@ -141,7 +147,7 @@ export function Layout() {
               aria-label={t.menu}
               onClick={() => setIsMenuOpen((open) => !open)}
             >
-              {isMenuOpen ? <XIcon aria-hidden="true" size={22} /> : <ListIcon aria-hidden="true" size={22} />}
+              {isMenuOpen ? <XIcon aria-hidden="true" weight="bold" size={22} /> : <ListIcon aria-hidden="true" weight="bold" size={22} />}
             </button>
           </div>
           <nav
@@ -165,13 +171,12 @@ export function Layout() {
             <Link to="/blog" onClick={handleNavigation}>
               {t.blog}
             </Link>
-            {contactLink(true)}
           </nav>
           <div className="mobile-theme"><LanguageToggle /><ThemeToggle /></div>
           <div className="header-actions">
             <LanguageToggle />
             <ThemeToggle />
-            {contactLink(false)}
+            {contactLink()}
           </div>
         </div>
       </header>
@@ -180,15 +185,21 @@ export function Layout() {
       </main>
       <footer>
         <div className="container site-footer">
-          <strong>{currentTeam.name}</strong>
-          <nav className="site-footer-links" aria-label={t.footerLinks}>
+          <div className="footer-identity">
+            <Link className="brand footer-brand" aria-label="Trace" to="/">
+              <BrandMark />
+              <strong>Trace</strong>
+            </Link>
+          </div>
+          <nav className="site-footer-links footer-links-desktop" aria-label={t.footerLinks}>
             <Link to="/team">{t.memberList}</Link>
-            {members.map((member) => localizeMember(member, language)).map(({ id, name, contactEmail, isSample }) =>
-              !isSample && contactEmail ? (
-                <a key={id} href={`mailto:${contactEmail}`}>{t.email} {name}</a>
-              ) : null,
-            )}
+            {footerEmails}
             <a href={currentTeam.repoUrl}>{t.repository}</a>
+          </nav>
+          <nav className="site-footer-links footer-links-mobile" aria-label={t.footerLinks}>
+            <Link to="/team">{t.memberList}</Link>
+            <a href={currentTeam.repoUrl}>{t.repository}</a>
+            {footerEmails}
           </nav>
         </div>
       </footer>

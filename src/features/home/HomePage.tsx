@@ -1,6 +1,6 @@
 import { useLanguage } from "../../i18n/messages";
 import { localizeMember, localizeTeam } from "../../i18n/content";
-import { ArrowLeftIcon, CaretLeftIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { members } from "../../data/members";
 import { posts } from "../../data/posts";
@@ -27,17 +27,19 @@ export function HomePage() {
     <div className="home">
       <section className="home-intro" aria-labelledby="home-title">
         <div className="home-intro-copy">
-          <h1 id="home-title"><span>{currentTeam.name}</span></h1>
-          <p>{currentTeam.intro}</p>
-          <p className="home-description">{currentTeam.description}</p>
+          <div className="home-intro-text">
+            <h1 id="home-title"><span>{t.heroTitle}</span></h1>
+            <p>{currentTeam.intro}</p>
+            <p className="home-description">{currentTeam.description}</p>
+          </div>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
               <span>{t.viewProjects}</span>
-              <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+              <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon" />
             </a>
             <a className="action action-outline" href="#team-contact">
               <span>{t.contact}</span>
-              <EnvelopeSimpleIcon aria-hidden="true" />
+              <EnvelopeSimpleIcon aria-hidden="true" weight="bold" />
             </a>
           </div>
         </div>
