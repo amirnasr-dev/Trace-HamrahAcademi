@@ -6,6 +6,14 @@
     <title>تیم trace</title>
     <script>
       try {
+        const language = localStorage.getItem("trace-language") === "en" ? "en" : "fa";
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === "en" ? "ltr" : "rtl";
+      } catch {
+        document.documentElement.lang = "fa";
+        document.documentElement.dir = "rtl";
+      }
+      try {
         document.documentElement.dataset.theme =
           localStorage.getItem("trace-theme") === "light" ? "light" : "dark";
       } catch {

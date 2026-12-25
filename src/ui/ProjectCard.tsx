@@ -1,3 +1,5 @@
+import { useLanguage } from "../i18n/messages";
+import { localizeMember, localizeProject } from "../i18n/content";
 import { ArrowUpRightIcon, CaretLeftIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member, Project } from "../data/model";
@@ -9,7 +11,9 @@ interface ProjectCardProps {
   makers: readonly Member[];
 }
 
-export function ProjectCard({ heading: Heading = "h2", project, makers }: ProjectCardProps) {
+export function ProjectCard({ heading: Heading = "h2", project: sourceProject, makers }: ProjectCardProps) {
+  const { language, t } = useLanguage();
+  const project = localizeProject(sourceProject, language);
   return (
     <article className="project-card">
       <ProjectVisual project={project} />
@@ -21,15 +25,15 @@ export function ProjectCard({ heading: Heading = "h2", project, makers }: Projec
         </Heading>
         <p>{project.summary}</p>
         <div className="content-meta">
-          <span>{makers.length > 1 ? "سازندگان" : "سازنده"}</span>
+          <span>{makers.length > 1 ? t.makers : t.maker}</span>
           {makers.map((maker) => (
             <Link key={maker.id} to="/team/$slug" params={{ slug: maker.slug }}>
-              {maker.name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
+              {localizeMember(maker, language).name} <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon meta-chevron" />
             </Link>
           ))}
         </div>
         {project.tags.length > 0 && (
-          <ul className="content-tags" aria-label="برچسب‌های پروژه">
+          <ul className="content-tags" aria-label={t.projectTags}>
             {project.tags.map((tag) => (
               <li key={tag}><bdi>{tag}</bdi></li>
             ))}
@@ -37,17 +41,17 @@ export function ProjectCard({ heading: Heading = "h2", project, makers }: Projec
         )}
         <div className="project-actions">
           {project.liveUrl && (
-            <a className="action action-primary" href={project.liveUrl} aria-label={`نسخهٔ زندهٔ ${project.title}`}>
-              <ArrowUpRightIcon aria-hidden="true" /> نسخهٔ زنده
+            <a className="action action-primary" href={project.liveUrl} aria-label={`${t.liveOf} ${project.title}`}>
+              <ArrowUpRightIcon aria-hidden="true" weight="bold" /> {t.live}
             </a>
           )}
           <Link
             className={project.liveUrl ? "action action-outline" : "action action-primary"}
             to="/projects/$id"
             params={{ id: project.id }}
-            aria-label={`جزئیات پروژهٔ ${project.title}`}
+            aria-label={`${t.projectDetailsOf} ${project.title}`}
           >
-            جزئیات پروژه
+            {t.projectDetails}
           </Link>
         </div>
       </div>

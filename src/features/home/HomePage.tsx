@@ -1,4 +1,6 @@
-import { ArrowLeftIcon, CaretLeftIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
+import { useLanguage } from "../../i18n/messages";
+import { localizeMember, localizeTeam } from "../../i18n/content";
+import { CaretLeftIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { members } from "../../data/members";
 import { posts } from "../../data/posts";
@@ -19,19 +21,25 @@ const featuredPosts = team.featuredPostSlugs
   .sort((first, second) => second.publishedAt.localeCompare(first.publishedAt));
 
 export function HomePage() {
+  const { language, t } = useLanguage();
+  const currentTeam = localizeTeam(language);
   return (
     <div className="home">
       <section className="home-intro" aria-labelledby="home-title">
         <div className="home-intro-copy">
-          <h1 id="home-title"><span>{team.name}</span></h1>
-          <p>{team.intro}</p>
-          <p className="home-description">{team.description}</p>
+          <div className="home-intro-text">
+            <h1 id="home-title"><span>{t.heroTitle}</span></h1>
+            <p>{currentTeam.intro}</p>
+            <p className="home-description">{currentTeam.description}</p>
+          </div>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
-              <ArrowLeftIcon aria-hidden="true" className="direction-icon" /> دیدن پروژه‌ها
+              <span>{t.viewProjects}</span>
+              <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon" />
             </a>
             <a className="action action-outline" href="#team-contact">
-              <EnvelopeSimpleIcon aria-hidden="true" /> تماس با اعضا
+              <span>{t.contact}</span>
+              <EnvelopeSimpleIcon aria-hidden="true" weight="bold" />
             </a>
           </div>
         </div>
@@ -39,7 +47,7 @@ export function HomePage() {
           <img
             className="home-showcase"
             src="/brand/hero-storefronts.png"
-            alt="پیش‌نمایش فروشگاه‌های Convention و ناردونه"
+            alt={t.heroAlt}
             width={1672}
             height={941}
             fetchPriority="high"
@@ -49,9 +57,9 @@ export function HomePage() {
 
       <section className="home-section" aria-labelledby="home-members">
         <div className="home-section-heading">
-          <h2 id="home-members">اعضای تیم</h2>
+          <h2 id="home-members">{t.teamMembers}</h2>
           <Link to="/team">
-            فهرست اعضا <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
+            {t.allMembers} <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
         <ul className="members">
@@ -63,9 +71,9 @@ export function HomePage() {
 
       <section className="home-section" aria-labelledby="featured-projects">
         <div className="home-section-heading">
-          <h2 id="featured-projects" tabIndex={-1}>پروژه‌های منتخب</h2>
+          <h2 id="featured-projects" tabIndex={-1}>{t.featuredProjects}</h2>
           <Link to="/projects">
-            همهٔ پروژه‌ها <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
+            {t.allProjects} <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
         <div className="project-grid">
@@ -82,12 +90,12 @@ export function HomePage() {
 
       <section className="home-section" aria-labelledby="featured-posts">
         <div className="home-section-heading">
-          <h2 id="featured-posts">نوشته‌های منتخب</h2>
+          <h2 id="featured-posts">{t.featuredPosts}</h2>
           <Link to="/blog">
-            همهٔ نوشته‌ها <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
+            {t.allPosts} <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
-        <div className="home-cards tw:grid tw:gap-4 tw:md:grid-cols-2">
+        <div className="home-cards tw:grid tw:md:grid-cols-2">
           {featuredPosts.map((post) => {
             const author = members.find(
               (member) => member.id === post.authorId,
@@ -104,10 +112,10 @@ export function HomePage() {
         aria-labelledby="team-contact"
       >
         <h2 id="team-contact" tabIndex={-1}>
-          تماس با اعضا
+          {t.contact}
         </h2>
         <ul className="members">
-          {members.map(({ id, name, contactEmail, contactPhone, isSample }) => (
+          {members.map((member) => localizeMember(member, language)).map(({ id, name, contactEmail, contactPhone, isSample }) => (
             <li key={id} className="member-card">
               <h3>{name}</h3>
               {!isSample && contactEmail && (
@@ -117,11 +125,11 @@ export function HomePage() {
               )}
               {!isSample && contactPhone && (
                 <a href={`tel:${contactPhone}`}>
-                  تلفن <bdi dir="ltr">{contactPhone}</bdi>
+                  {t.phone} <bdi dir="ltr">{contactPhone}</bdi>
                 </a>
               )}
               {(isSample || (!contactEmail && !contactPhone)) && (
-                <p>راه تماس عمومی هنوز اعلام نشده است.</p>
+                <p>{t.noContact}</p>
               )}
             </li>
           ))}

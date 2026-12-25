@@ -1,3 +1,5 @@
+import { formatNumber, useLanguage } from "../../i18n/messages";
+import { localizeMember } from "../../i18n/content";
 import { CaretDownIcon } from "@phosphor-icons/react";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -15,10 +17,10 @@ type ProjectsPageProps =
   | { search: ProjectSearch; onSearchChange: (search: ProjectSearch) => void };
 
 const tags = [...new Set(projects.flatMap((project) => project.tags))];
-const countFormatter = new Intl.NumberFormat("fa-IR");
 
 export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
   const router = useRouter();
+  const { language, t } = useLanguage();
   const [localSearch, setLocalSearch] = useState<ProjectSearch>({});
   const activeSearch = search ?? localSearch;
   const { q = "", member = "", tag = "" } = activeSearch;
@@ -46,7 +48,7 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
 
   return (
     <section className="projects-page">
-      <h1>پروژه‌ها</h1>
+      <h1>{t.projects}</h1>
       <form
         className="project-filter"
         onSubmit={(event) => {
@@ -56,9 +58,9 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         }}
       >
         <label>
-          جست‌وجو در عنوان و خلاصه
+          {t.search}
           <input
-            className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+            className="tw:block tw:w-full tw:min-w-0"
             type="search"
             name="q"
             value={draftValue}
@@ -67,21 +69,21 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         </label>
 
         <label>
-          سازنده
+          {t.maker}
           <span className="select-field">
             <select
-              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              className="tw:block tw:w-full tw:min-w-0"
               name="member"
               value={member}
               onChange={(event) =>
                 updateSearch({ ...activeSearch, member: event.target.value })
               }
             >
-              <option value="">همهٔ سازنده‌ها</option>
-              {unknownMember && <option value={member}>سازندهٔ ناشناخته</option>}
+              <option value="">{t.allMakers}</option>
+              {unknownMember && <option value={member}>{t.unknownMaker}</option>}
               {members.map((candidate) => (
                 <option key={candidate.id} value={candidate.slug}>
-                  {candidate.name}
+                  {localizeMember(candidate, language).name}
                 </option>
               ))}
             </select>
@@ -90,18 +92,18 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         </label>
 
         <label>
-          برچسب
+          {t.tag}
           <span className="select-field">
             <select
-              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              className="tw:block tw:w-full tw:min-w-0"
               name="tag"
               value={tag}
               onChange={(event) =>
                 updateSearch({ ...activeSearch, tag: event.target.value })
               }
             >
-              <option value="">همهٔ برچسب‌ها</option>
-              {unknownTag && <option value={tag}>برچسب ناشناخته</option>}
+              <option value="">{t.allTags}</option>
+              {unknownTag && <option value={tag}>{t.unknownTag}</option>}
               {tags.map((option) => (
                 <option key={option} value={option}>
                   {option}
@@ -113,25 +115,24 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         </label>
 
         <div className="project-filter-actions">
-          <button className="tw:min-h-[44px]!" type="submit">اعمال</button>
+          <button type="submit">{t.apply}</button>
           <button
             type="button"
-            className="tw:min-h-[44px]!"
             disabled={!q && !member && !tag && !draftValue}
             onClick={() => {
               setDraft(null);
               updateSearch({});
             }}
           >
-            پاک‌کردن فیلترها
+            {t.clear}
           </button>
         </div>
       </form>
 
-      <p className="tw:mt-4" role="status">
+      <p role="status">
         {results.length
-          ? `${countFormatter.format(results.length)} پروژه`
-          : "پروژه‌ای با این فیلترها پیدا نشد."}
+          ? `${formatNumber(results.length, language)} ${results.length === 1 ? t.projectCount : t.projectsCount}`
+          : t.noProjects}
       </p>
 
       <div className="project-grid">
