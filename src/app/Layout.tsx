@@ -1,3 +1,4 @@
+import { EnvelopeSimpleIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import { Link, Outlet, useLocation, useRouter } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { members } from "../data/members";
@@ -62,7 +63,7 @@ export function Layout() {
     const props = {
       className: mobile ? "nav-contact" : "action action-outline header-contact",
       onClick: handleNavigation,
-      children: <>{!mobile && <span aria-hidden="true">✉</span>} تماس با اعضا</>,
+      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} تماس با اعضا</>,
     };
     // Native fragments can refocus the contact section even on repeat visits.
     return onHomePage
@@ -101,6 +102,7 @@ export function Layout() {
             <span className="brand-mark" aria-hidden="true" />
             {team.name}
           </Link>
+          <div className="mobile-theme"><ThemeToggle /></div>
           <button
             className="nav-toggle"
             type="button"
@@ -110,7 +112,7 @@ export function Layout() {
             aria-label="منو"
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            <span className="nav-toggle-icon" aria-hidden="true" />
+            {isMenuOpen ? <XIcon aria-hidden="true" size={22} /> : <ListIcon aria-hidden="true" size={22} />}
           </button>
           <nav
             id="primary-navigation"
@@ -133,10 +135,7 @@ export function Layout() {
             <Link to="/blog" onClick={handleNavigation}>
               وبلاگ
             </Link>
-            <div className="mobile-header-actions">
-              <ThemeToggle />
-              {contactLink(true)}
-            </div>
+            {contactLink(true)}
           </nav>
           <div className="header-actions">
             <ThemeToggle />

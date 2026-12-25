@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { Link } from '@tanstack/react-router'
 import { members } from '../../data/members'
 import type { Project } from '../../data/model'
@@ -12,14 +13,14 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
 
   return (
     <article className="project-details">
-      <Link className="back-link" to="/projects">بازگشت به پروژه‌ها</Link>
+      <Link className="back-link" to="/projects"><CaretRightIcon aria-hidden="true" className="direction-icon" /> بازگشت به پروژه‌ها</Link>
       <div className="project-detail-hero">
         <div>
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
         {(project.liveUrl || project.repoUrl) && (
           <div className="project-actions" aria-label="پیوندهای پروژه">
-            {project.liveUrl && <a className="action action-primary" href={project.liveUrl}><span aria-hidden="true">↗</span> نسخهٔ زنده</a>}
+            {project.liveUrl && <a className="action action-primary" href={project.liveUrl}><ArrowUpRightIcon aria-hidden="true" /> نسخهٔ زنده</a>}
             {project.repoUrl && <a className="action action-outline" href={project.repoUrl}>مخزن کد</a>}
           </div>
         )}

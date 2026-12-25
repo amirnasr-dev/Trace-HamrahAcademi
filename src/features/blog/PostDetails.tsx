@@ -1,3 +1,4 @@
+import { ArrowLeftIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { members } from "../../data/members";
 import type { Post } from "../../data/model";
@@ -18,14 +19,14 @@ export function PostDetails({ post }: { post: Post }) {
 
   return (
     <div className="post-details">
-      <Link to="/blog">بازگشت به وبلاگ</Link>
+      <Link to="/blog"><CaretRightIcon aria-hidden="true" className="direction-icon" /> بازگشت به وبلاگ</Link>
       <article className="post-article">
         <h1>{post.title}</h1>
         {author && (
           <p>
             نویسنده{" "}
             <Link to="/team/$slug" params={{ slug: author.slug }}>
-              {author.name}
+              {author.name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
             </Link>
           </p>
         )}
@@ -56,7 +57,7 @@ export function PostDetails({ post }: { post: Post }) {
             {otherPosts.map((otherPost) => (
               <li key={otherPost.slug}>
                 <Link to="/blog/$slug" params={{ slug: otherPost.slug }}>
-                  {otherPost.title}
+                  <ArrowLeftIcon aria-hidden="true" className="direction-icon" /> {otherPost.title}
                 </Link>
               </li>
             ))}
