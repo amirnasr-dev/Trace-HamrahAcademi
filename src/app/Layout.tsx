@@ -67,7 +67,7 @@ export function Layout() {
     const props = {
       className: mobile ? "nav-contact" : "action action-outline header-contact",
       onClick: handleNavigation,
-      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} {t.contact}</>,
+      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} <bdi>{t.contact}</bdi></>,
     };
     // Native fragments can refocus the contact section even on repeat visits.
     return onHomePage
@@ -80,7 +80,7 @@ export function Layout() {
       <a className="skip-link" href="#content">
         {t.skipContent}
       </a>
-      <header>
+      <header dir="rtl">
         <div
           className="container bar"
           onBlur={(event) => {
@@ -104,7 +104,7 @@ export function Layout() {
         >
           <Link className="brand" to="/" onClick={handleNavigation}>
             <span className="brand-mark" aria-hidden="true" />
-            {currentTeam.name}
+            <bdi>{currentTeam.name}</bdi>
           </Link>
           <div className="mobile-theme"><LanguageToggle /><ThemeToggle /></div>
           <button
