@@ -14,7 +14,7 @@
 }
 .home-intro-copy h1 { font-size: clamp(2.1rem, 4.15vw, 4.2rem); margin-block-end: .8rem; }
 .home-intro-copy h1 span { color: var(--sage-strong); }
-.home-intro-copy h1::after { margin-block-start: .7rem; content: ""; display: block; inline-size: 2.4rem; block-size: 2px; background: var(--gold); }
+.home-intro-copy h1::after { margin-block-start: .7rem; }
 .home-intro-copy p:not(.home-description) { font: 700 clamp(1.15rem, 2vw, 1.8rem)/1.55 var(--heading-font); color: var(--ink); text-wrap: balance; }
 .home-intro-copy .home-description { font-size: clamp(.9rem, 1.4vw, 1.1rem); max-inline-size: 44ch; }
 .home-actions .action-outline { border-color: var(--sage-strong); }

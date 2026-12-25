@@ -102,22 +102,24 @@ export function Layout() {
             }
           }}
         >
-          <Link className="brand" to="/" onClick={handleNavigation}>
-            <span className="brand-mark" aria-hidden="true" />
-            <bdi>{currentTeam.name}</bdi>
-          </Link>
-          <div className="mobile-theme"><LanguageToggle /><ThemeToggle /></div>
-          <button
-            className="nav-toggle"
-            type="button"
-            ref={menuButtonRef}
-            aria-expanded={isMenuOpen}
-            aria-controls="primary-navigation"
-            aria-label={t.menu}
-            onClick={() => setIsMenuOpen((open) => !open)}
-          >
-            {isMenuOpen ? <XIcon aria-hidden="true" size={22} /> : <ListIcon aria-hidden="true" size={22} />}
-          </button>
+          <div className="brand-group">
+            <Link className="brand" to="/" onClick={handleNavigation}>
+              <span className="brand-mark" aria-hidden="true" />
+              <bdi>{currentTeam.name}</bdi>
+            </Link>
+            <span className="header-divider" aria-hidden="true" />
+            <button
+              className="nav-toggle"
+              type="button"
+              ref={menuButtonRef}
+              aria-expanded={isMenuOpen}
+              aria-controls="primary-navigation"
+              aria-label={t.menu}
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? <XIcon aria-hidden="true" size={22} /> : <ListIcon aria-hidden="true" size={22} />}
+            </button>
+          </div>
           <nav
             id="primary-navigation"
             className="site-nav"
@@ -141,6 +143,7 @@ export function Layout() {
             </Link>
             {contactLink(true)}
           </nav>
+          <div className="mobile-theme"><LanguageToggle /><ThemeToggle /></div>
           <div className="header-actions">
             <LanguageToggle />
             <ThemeToggle />
