@@ -10,7 +10,7 @@ export function AvailabilityFilter({
 }: AvailabilityFilterProps) {
   const { t } = useLanguage();
   return (
-    <label className="tw:inline-flex tw:items-center tw:gap-2">
+    <label className="tw:inline-flex tw:items-center">
       <input
         type="checkbox"
         name="available"

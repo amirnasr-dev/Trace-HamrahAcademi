@@ -32,10 +32,12 @@ export function HomePage() {
           <p className="home-description">{currentTeam.description}</p>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
-              <ArrowLeftIcon aria-hidden="true" className="direction-icon" /> {t.viewProjects}
+              <span>{t.viewProjects}</span>
+              <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
             </a>
             <a className="action action-outline" href="#team-contact">
-              <EnvelopeSimpleIcon aria-hidden="true" /> {t.contact}
+              <span>{t.contact}</span>
+              <EnvelopeSimpleIcon aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -91,7 +93,7 @@ export function HomePage() {
             {t.allPosts} <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
-        <div className="home-cards tw:grid tw:gap-4 tw:md:grid-cols-2">
+        <div className="home-cards tw:grid tw:md:grid-cols-2">
           {featuredPosts.map((post) => {
             const author = members.find(
               (member) => member.id === post.authorId,

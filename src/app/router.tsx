@@ -28,7 +28,7 @@ function MissingPage() {
     <section className="missing-page">
       <span className="missing-code" aria-hidden="true">{formatNumber(404, language)}</span>
       <h1>{t.missing}</h1>
-      <div className="tw:flex tw:flex-wrap tw:justify-center tw:gap-2">
+      <div className="missing-actions tw:flex tw:flex-wrap tw:justify-center">
         <Link className="action action-primary" to="/">
           {t.backHome} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
         </Link>

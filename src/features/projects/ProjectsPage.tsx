@@ -60,7 +60,7 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         <label>
           {t.search}
           <input
-            className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+            className="tw:block tw:w-full tw:min-w-0"
             type="search"
             name="q"
             value={draftValue}
@@ -72,7 +72,7 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
           {t.maker}
           <span className="select-field">
             <select
-              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              className="tw:block tw:w-full tw:min-w-0"
               name="member"
               value={member}
               onChange={(event) =>
@@ -95,7 +95,7 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
           {t.tag}
           <span className="select-field">
             <select
-              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              className="tw:block tw:w-full tw:min-w-0"
               name="tag"
               value={tag}
               onChange={(event) =>
@@ -115,10 +115,9 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         </label>
 
         <div className="project-filter-actions">
-          <button className="tw:min-h-[44px]!" type="submit">{t.apply}</button>
+          <button type="submit">{t.apply}</button>
           <button
             type="button"
-            className="tw:min-h-[44px]!"
             disabled={!q && !member && !tag && !draftValue}
             onClick={() => {
               setDraft(null);
@@ -130,7 +129,7 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
         </div>
       </form>
 
-      <p className="tw:mt-4" role="status">
+      <p role="status">
         {results.length
           ? `${formatNumber(results.length, language)} ${results.length === 1 ? t.projectCount : t.projectsCount}`
           : t.noProjects}
