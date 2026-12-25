@@ -1,12 +1,16 @@
+import { useLanguage } from "../i18n/messages";
+import { localizeMember, localizeTeam } from "../i18n/content";
+import { LanguageToggle } from "../ui/LanguageToggle";
 import { EnvelopeSimpleIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import { Link, Outlet, useLocation, useRouter } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { members } from "../data/members";
-import { team } from "../data/team";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
 export function Layout() {
   const router = useRouter();
+  const { language, t } = useLanguage();
+  const currentTeam = localizeTeam(language);
   const onHomePage = useLocation({ select: (location) => location.pathname === "/" });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -16,8 +20,8 @@ export function Layout() {
     function updatePage(moveFocus: boolean, hash = "") {
       const content = contentRef.current;
       const heading = content?.querySelector("h1");
-      const title = heading?.textContent?.trim() || team.name;
-      document.title = title === team.name ? title : `${title} | ${team.name}`;
+      const title = heading?.textContent?.trim() || currentTeam.name;
+      document.title = title === currentTeam.name ? title : `${title} | ${currentTeam.name}`;
 
       if (moveFocus) {
         const anchor = hash ? document.getElementById(hash) : null;
@@ -35,7 +39,7 @@ export function Layout() {
     return router.subscribe("onRendered", ({ fromLocation, pathChanged, toLocation }) => {
       updatePage(Boolean(fromLocation && pathChanged), toLocation.hash);
     });
-  }, [router]);
+  }, [router, currentTeam.name]);
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -63,7 +67,7 @@ export function Layout() {
     const props = {
       className: mobile ? "nav-contact" : "action action-outline header-contact",
       onClick: handleNavigation,
-      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} تماس با اعضا</>,
+      children: <>{!mobile && <EnvelopeSimpleIcon aria-hidden="true" />} {t.contact}</>,
     };
     // Native fragments can refocus the contact section even on repeat visits.
     return onHomePage
@@ -74,7 +78,7 @@ export function Layout() {
   return (
     <>
       <a className="skip-link" href="#content">
-        پرش به محتوا
+        {t.skipContent}
       </a>
       <header>
         <div
@@ -100,16 +104,16 @@ export function Layout() {
         >
           <Link className="brand" to="/" onClick={handleNavigation}>
             <span className="brand-mark" aria-hidden="true" />
-            {team.name}
+            {currentTeam.name}
           </Link>
-          <div className="mobile-theme"><ThemeToggle /></div>
+          <div className="mobile-theme"><LanguageToggle /><ThemeToggle /></div>
           <button
             className="nav-toggle"
             type="button"
             ref={menuButtonRef}
             aria-expanded={isMenuOpen}
             aria-controls="primary-navigation"
-            aria-label="منو"
+            aria-label={t.menu}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
             {isMenuOpen ? <XIcon aria-hidden="true" size={22} /> : <ListIcon aria-hidden="true" size={22} />}
@@ -117,27 +121,28 @@ export function Layout() {
           <nav
             id="primary-navigation"
             className="site-nav"
-            aria-label="منوی اصلی"
+            aria-label={t.primaryNavigation}
           >
             <Link
               to="/"
               activeOptions={{ exact: true }}
               onClick={handleNavigation}
             >
-              خانه
+              {t.home}
             </Link>
             <Link to="/team" onClick={handleNavigation}>
-              اعضا
+              {t.team}
             </Link>
             <Link to="/projects" onClick={handleNavigation}>
-              پروژه‌ها
+              {t.projects}
             </Link>
             <Link to="/blog" onClick={handleNavigation}>
-              وبلاگ
+              {t.blog}
             </Link>
             {contactLink(true)}
           </nav>
           <div className="header-actions">
+            <LanguageToggle />
             <ThemeToggle />
             {contactLink(false)}
           </div>
@@ -148,15 +153,15 @@ export function Layout() {
       </main>
       <footer>
         <div className="container site-footer">
-          <strong>{team.name}</strong>
-          <nav className="site-footer-links" aria-label="پیوندهای فوتر">
-            <Link to="/team">فهرست اعضای تیم</Link>
-            {members.map(({ id, name, contactEmail, isSample }) =>
+          <strong>{currentTeam.name}</strong>
+          <nav className="site-footer-links" aria-label={t.footerLinks}>
+            <Link to="/team">{t.memberList}</Link>
+            {members.map((member) => localizeMember(member, language)).map(({ id, name, contactEmail, isSample }) =>
               !isSample && contactEmail ? (
-                <a key={id} href={`mailto:${contactEmail}`}>ایمیل {name}</a>
+                <a key={id} href={`mailto:${contactEmail}`}>{t.email} {name}</a>
               ) : null,
             )}
-            <a href={team.repoUrl}>مخزن GitHub</a>
+            <a href={currentTeam.repoUrl}>{t.repository}</a>
           </nav>
         </div>
       </footer>

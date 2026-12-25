@@ -1,3 +1,4 @@
+import { localizeProject } from "../../i18n/content";
 import { members } from "../../data/members";
 import { projects } from "../../data/projects";
 
@@ -35,12 +36,13 @@ export function filterProjects({ q, member, tag }: ProjectSearch) {
   const maker = members.find((candidate) => candidate.slug === member);
   if (member && !maker) return [];
 
-  return projects.filter(
-    (project) =>
-      (!query ||
-        project.title.toLowerCase().includes(query) ||
-        project.summary.toLowerCase().includes(query)) &&
+  return projects.filter((project) => {
+    const english = localizeProject(project, "en");
+    const searchableText = [project.title, project.summary, english.title, english.summary];
+    return (
+      (!query || searchableText.some((text) => text.toLowerCase().includes(query))) &&
       (!maker || project.makerIds.includes(maker.id)) &&
-      (!tag || project.tags.includes(tag)),
-  );
+      (!tag || project.tags.includes(tag))
+    );
+  });
 }

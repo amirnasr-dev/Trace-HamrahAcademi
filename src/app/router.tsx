@@ -1,3 +1,4 @@
+import { formatNumber, useLanguage } from "../i18n/messages";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import {
   createRootRoute,
@@ -22,16 +23,17 @@ import { MemberCard } from "../ui/MemberCard";
 import { Layout } from "./Layout";
 
 function MissingPage() {
+  const { language, t } = useLanguage();
   return (
     <section className="missing-page">
-      <span className="missing-code" aria-hidden="true">۴۰۴</span>
-      <h1>صفحه پیدا نشد</h1>
+      <span className="missing-code" aria-hidden="true">{formatNumber(404, language)}</span>
+      <h1>{t.missing}</h1>
       <div className="tw:flex tw:flex-wrap tw:justify-center tw:gap-2">
         <Link className="action action-primary" to="/">
-          بازگشت به خانه <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+          {t.backHome} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
         </Link>
         <Link className="action action-outline" to="/team">
-          اعضای تیم
+          {t.teamMembers}
         </Link>
       </div>
     </section>
@@ -57,6 +59,7 @@ const teamRoute = createRoute({
 });
 
 function TeamRoute() {
+  const { language, t } = useLanguage();
   const { available } = teamRoute.useSearch();
   const navigate = teamRoute.useNavigate();
   const isAvailabilityFilterOn = available === true;
@@ -66,7 +69,7 @@ function TeamRoute() {
 
   return (
     <section className="team-page">
-      <h1>اعضای تیم</h1>
+      <h1>{t.teamMembers}</h1>
       <div className="team-tools">
         <AvailabilityFilter
           checked={isAvailabilityFilterOn}
@@ -75,7 +78,7 @@ function TeamRoute() {
           }}
         />
         <span role="status">
-          {visibleMembers.length > 0 && `${visibleMembers.length.toLocaleString("fa-IR")} عضو`}
+          {visibleMembers.length > 0 && `${formatNumber(visibleMembers.length, language)} ${visibleMembers.length === 1 ? t.memberCount : t.membersCount}`}
         </span>
       </div>
       {visibleMembers.length > 0 ? (
@@ -85,7 +88,7 @@ function TeamRoute() {
           ))}
         </ul>
       ) : (
-        <p role="status">عضو آمادهٔ همکاری پیدا نشد.</p>
+        <p role="status">{t.noAvailable}</p>
       )}
     </section>
   );

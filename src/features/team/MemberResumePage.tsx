@@ -1,3 +1,5 @@
+import { formatNumber, useLanguage } from "../../i18n/messages";
+import { localizeMember, localizePost, localizeProject } from "../../i18n/content";
 import { ArrowLeftIcon, ArrowUpRightIcon, CaretRightIcon, CircleIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member } from "../../data/model";
@@ -30,7 +32,9 @@ function HistorySection({
   );
 }
 
-export function MemberResumePage({ member }: { member: Member }) {
+export function MemberResumePage({ member: sourceMember }: { member: Member }) {
+  const { language, t } = useLanguage();
+  const member = localizeMember(sourceMember, language);
   const memberProjects = projects.filter((project) =>
     project.makerIds.includes(member.id),
   );
@@ -39,7 +43,7 @@ export function MemberResumePage({ member }: { member: Member }) {
   return (
     <div className="resume-page">
       <Link className="resume-back" to="/team">
-        <CaretRightIcon aria-hidden="true" className="direction-icon" /> بازگشت به اعضا
+        <CaretRightIcon aria-hidden="true" className="direction-icon" /> {t.backTeam}
       </Link>
 
       <div className="resume-layout">
@@ -49,7 +53,7 @@ export function MemberResumePage({ member }: { member: Member }) {
               <img className="resume-avatar" src={member.avatar} alt="" />
             ) : (
               <span className="member-mark resume-avatar" aria-hidden="true">
-                {member.slug === "member-a" ? "۰۱" : "۰۲"}
+                {formatNumber(member.slug === "member-a" ? 1 : 2, language, { minimumIntegerDigits: 2 })}
               </span>
             )}
             <div className="resume-profile-copy">
@@ -57,7 +61,7 @@ export function MemberResumePage({ member }: { member: Member }) {
               <p className="resume-role">{member.role}</p>
               <p className={member.available ? "availability" : "resume-unavailable"}>
                 {member.available && <CircleIcon aria-hidden="true" className="availability-icon" weight="fill" />}
-                {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
+                {member.available ? t.available : t.unavailable}
               </p>
             </div>
           </div>
@@ -65,8 +69,8 @@ export function MemberResumePage({ member }: { member: Member }) {
             <a className="action action-primary resume-download" href={member.pdfUrl} download>
               <DownloadSimpleIcon aria-hidden="true" />
               {member.isSample
-                ? "دانلود رزومهٔ نمونه (PDF)"
-                : "دانلود رزومه (PDF)"}
+                ? t.sampleResume
+                : t.downloadResume}
             </a>
           ) : !member.isSample && (
             <button
@@ -75,13 +79,13 @@ export function MemberResumePage({ member }: { member: Member }) {
               onClick={() => window.print()}
             >
               <DownloadSimpleIcon aria-hidden="true" />
-              ذخیرهٔ رزومه به‌صورت PDF
+              {t.printResume}
             </button>
           )}
 
           {(member.contactEmail || member.contactPhone || member.links.length > 0) && (
             <section className="resume-contact">
-              <h2>راه‌های ارتباطی</h2>
+              <h2>{t.contactMethods}</h2>
               <ul className="resume-list">
                 {member.contactEmail && (
                   <li>
@@ -93,7 +97,7 @@ export function MemberResumePage({ member }: { member: Member }) {
                 {member.contactPhone && (
                   <li>
                     <a href={`tel:${member.contactPhone}`}>
-                      تلفن <bdi dir="ltr">{member.contactPhone}</bdi>
+                      {t.phone} <bdi dir="ltr">{member.contactPhone}</bdi>
                     </a>
                   </li>
                 )}
@@ -111,13 +115,13 @@ export function MemberResumePage({ member }: { member: Member }) {
         <div className="resume-content">
           {member.bio && (
             <section className="resume-section">
-              <h2>معرفی</h2>
+              <h2>{t.about}</h2>
               <p>{member.bio}</p>
             </section>
           )}
           {member.skills.length > 0 && (
             <section className="resume-section">
-              <h2>مهارت‌ها</h2>
+              <h2>{t.skills}</h2>
               <ul className="resume-list resume-skills">
                 {member.skills.map((skill) => (
                   <li key={skill}>
@@ -127,16 +131,19 @@ export function MemberResumePage({ member }: { member: Member }) {
               </ul>
             </section>
           )}
-          <HistorySection title="سوابق" entries={member.experience} />
-          <HistorySection title="آموزش" entries={member.education} />
+          {language === "en" && [...member.experience, ...member.education].some((entry) => entry.period) && (
+            <p className="resume-calendar-note">{t.calendarNote}</p>
+          )}
+          <HistorySection title={t.experience} entries={member.experience} />
+          <HistorySection title={t.education} entries={member.education} />
           {memberProjects.length > 0 && (
             <section className="resume-section">
-              <h2>پروژه‌ها</h2>
+              <h2>{t.projects}</h2>
               <ul className="resume-list">
                 {memberProjects.map((project) => (
                   <li key={project.id}>
                     <Link to="/projects/$id" params={{ id: project.id }}>
-                      {project.title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+                      {localizeProject(project, language).title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}
@@ -145,12 +152,12 @@ export function MemberResumePage({ member }: { member: Member }) {
           )}
           {memberPosts.length > 0 && (
             <section className="resume-section">
-              <h2>نوشته‌ها</h2>
+              <h2>{t.posts}</h2>
               <ul className="resume-list">
                 {memberPosts.map((post) => (
                   <li key={post.slug}>
                     <Link to="/blog/$slug" params={{ slug: post.slug }}>
-                      {post.title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
+                      {localizePost(post, language).title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}

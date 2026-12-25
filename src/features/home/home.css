@@ -9,12 +9,16 @@
   border-radius: .95rem;
   background: radial-gradient(ellipse at 22% 52%, var(--hero-glow), transparent 56%), var(--surface);
 }
+.home-intro:dir(ltr) {
+  background: radial-gradient(ellipse at 78% 52%, var(--hero-glow), transparent 56%), var(--surface);
+}
 .home-intro-copy h1 { font-size: clamp(2.1rem, 4.15vw, 4.2rem); margin-block-end: .8rem; }
 .home-intro-copy h1 span { color: var(--sage-strong); }
 .home-intro-copy h1::after { margin-block-start: .7rem; content: ""; display: block; inline-size: 2.4rem; block-size: 2px; background: var(--gold); }
 .home-intro-copy p:not(.home-description) { font: 700 clamp(1.15rem, 2vw, 1.8rem)/1.55 var(--heading-font); color: var(--ink); text-wrap: balance; }
 .home-intro-copy .home-description { font-size: clamp(.9rem, 1.4vw, 1.1rem); max-inline-size: 44ch; }
 .home-actions .action-outline { border-color: var(--sage-strong); }
+.home-actions .action { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .home-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1.45rem; }
 .home-showcase-frame {
   position: relative;
@@ -30,13 +34,20 @@
   pointer-events: none;
 }
 .home-showcase-frame::before {
-  inset: -.8rem -.65rem .85rem 1rem;
+  inset-block: -.8rem .85rem;
+  inset-inline: -.65rem 1rem;
   border: 1px solid #d5b98870;
   border-radius: .85rem;
   background:
     radial-gradient(circle, #d5b988b5 1.5px, transparent 2px) right .65rem top .23rem / .3rem .3rem no-repeat,
     radial-gradient(circle, #a9bd9b9c 1.5px, transparent 2px) right 1.1rem top .23rem / .3rem .3rem no-repeat,
     radial-gradient(circle, #a9bd9b70 1.5px, transparent 2px) right 1.55rem top .23rem / .3rem .3rem no-repeat;
+}
+.home-showcase-frame:dir(ltr)::before {
+  background:
+    radial-gradient(circle, #d5b988b5 1.5px, transparent 2px) left .65rem top .23rem / .3rem .3rem no-repeat,
+    radial-gradient(circle, #a9bd9b9c 1.5px, transparent 2px) left 1.1rem top .23rem / .3rem .3rem no-repeat,
+    radial-gradient(circle, #a9bd9b70 1.5px, transparent 2px) left 1.55rem top .23rem / .3rem .3rem no-repeat;
 }
 .home-showcase-frame::after {
   inset-inline-end: -.75rem;
@@ -68,7 +79,7 @@
   .home-section-heading { gap: .4rem; }
   .home-section-heading > a { font-size: .9rem; }
   .home-showcase-frame { margin-block: .45rem .25rem; }
-  .home-showcase-frame::before { inset: -.45rem -.35rem .45rem .55rem; }
+  .home-showcase-frame::before { inset-block: -.45rem .45rem; inset-inline: -.35rem .55rem; }
   .home-showcase-frame::after { inset-inline-end: -.35rem; inset-block-end: -.35rem; }
   .home-showcase { max-block-size: 12.5rem; }
 }

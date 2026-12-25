@@ -1,11 +1,13 @@
+import { useLanguage } from "../i18n/messages";
 import { MoonIcon, SunIcon } from "@phosphor-icons/react";
 import { useThemeStore } from "../app/themeStore";
 
 export function ThemeToggle() {
   const theme = useThemeStore((state) => state.theme);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
+  const { t } = useLanguage();
   const isLight = theme === "light";
-  const label = isLight ? "فعال کردن تم تیره" : "فعال کردن تم روشن";
+  const label = isLight ? t.darkTheme : t.lightTheme;
 
   return (
     <button
