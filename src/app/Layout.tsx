@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation, useRouter } from "@tanstack/react-router";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { members } from "../data/members";
 import { team } from "../data/team";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 export function Layout() {
   const router = useRouter();
@@ -132,9 +133,15 @@ export function Layout() {
             <Link to="/blog" onClick={handleNavigation}>
               وبلاگ
             </Link>
-            {contactLink(true)}
+            <div className="mobile-header-actions">
+              <ThemeToggle />
+              {contactLink(true)}
+            </div>
           </nav>
-          {contactLink(false)}
+          <div className="header-actions">
+            <ThemeToggle />
+            {contactLink(false)}
+          </div>
         </div>
       </header>
       <main className="container" id="content" tabIndex={-1} ref={contentRef}>
