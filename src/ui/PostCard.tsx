@@ -1,3 +1,4 @@
+import { CaretLeftIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member, Post } from "../data/model";
 
@@ -19,13 +20,14 @@ export function PostCard({ heading: Heading = "h2", post, author }: PostCardProp
         <Link to="/blog/$slug" params={{ slug: post.slug }}>
           {post.title}
         </Link>
+        <CaretLeftIcon aria-hidden="true" className="direction-icon post-chevron" />
       </Heading>
       <p>{post.summary}</p>
       <div className="content-meta">
         <span>
           نویسنده{" "}
           <Link to="/team/$slug" params={{ slug: author.slug }}>
-            {author.name}
+            {author.name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
           </Link>
         </span>
         <time dateTime={post.publishedAt}>

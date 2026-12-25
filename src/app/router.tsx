@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import {
   createRootRoute,
   createRoute,
@@ -27,7 +28,7 @@ function MissingPage() {
       <h1>صفحه پیدا نشد</h1>
       <div className="tw:flex tw:flex-wrap tw:justify-center tw:gap-2">
         <Link className="action action-primary" to="/">
-          بازگشت به خانه <span aria-hidden="true">←</span>
+          بازگشت به خانه <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
         </Link>
         <Link className="action action-outline" to="/team">
           اعضای تیم

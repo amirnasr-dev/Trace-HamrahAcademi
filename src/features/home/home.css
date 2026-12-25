@@ -7,7 +7,7 @@
   padding: clamp(1rem, 3vw, 2.8rem);
   border: 1px solid var(--line);
   border-radius: .95rem;
-  background: radial-gradient(ellipse at 22% 52%, #253b31, transparent 56%), var(--surface);
+  background: radial-gradient(ellipse at 22% 52%, var(--hero-glow), transparent 56%), var(--surface);
 }
 .home-intro-copy h1 { font-size: clamp(2.1rem, 4.15vw, 4.2rem); margin-block-end: .8rem; }
 .home-intro-copy h1 span { color: var(--sage-strong); }

@@ -1,3 +1,4 @@
+import { ArrowLeftIcon, ArrowUpRightIcon, CaretRightIcon, CircleIcon, DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member } from "../../data/model";
 import { posts } from "../../data/posts";
@@ -38,7 +39,7 @@ export function MemberResumePage({ member }: { member: Member }) {
   return (
     <div className="resume-page">
       <Link className="resume-back" to="/team">
-        بازگشت به اعضا
+        <CaretRightIcon aria-hidden="true" className="direction-icon" /> بازگشت به اعضا
       </Link>
 
       <div className="resume-layout">
@@ -55,13 +56,14 @@ export function MemberResumePage({ member }: { member: Member }) {
               <h1 className={member.isSample ? "resume-sample-name" : undefined}>{member.name}</h1>
               <p className="resume-role">{member.role}</p>
               <p className={member.available ? "availability" : "resume-unavailable"}>
+                {member.available && <CircleIcon aria-hidden="true" className="availability-icon" weight="fill" />}
                 {member.available ? "آمادهٔ همکاری" : "فعلاً آمادهٔ همکاری نیست"}
               </p>
             </div>
           </div>
           {member.pdfUrl ? (
             <a className="action action-primary resume-download" href={member.pdfUrl} download>
-              <span aria-hidden="true">↓</span>
+              <DownloadSimpleIcon aria-hidden="true" />
               {member.isSample
                 ? "دانلود رزومهٔ نمونه (PDF)"
                 : "دانلود رزومه (PDF)"}
@@ -72,7 +74,7 @@ export function MemberResumePage({ member }: { member: Member }) {
               type="button"
               onClick={() => window.print()}
             >
-              <span aria-hidden="true">↓</span>
+              <DownloadSimpleIcon aria-hidden="true" />
               ذخیرهٔ رزومه به‌صورت PDF
             </button>
           )}
@@ -97,7 +99,7 @@ export function MemberResumePage({ member }: { member: Member }) {
                 )}
                 {member.links.map((link) => (
                   <li key={link.url}>
-                    <a href={link.url}>{link.label}</a>
+                    <a href={link.url}>{link.label} {link.url.startsWith("https:") && <ArrowUpRightIcon aria-hidden="true" />}</a>
                   </li>
                 ))}
               </ul>
@@ -134,7 +136,7 @@ export function MemberResumePage({ member }: { member: Member }) {
                 {memberProjects.map((project) => (
                   <li key={project.id}>
                     <Link to="/projects/$id" params={{ id: project.id }}>
-                      {project.title}
+                      {project.title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}
@@ -148,7 +150,7 @@ export function MemberResumePage({ member }: { member: Member }) {
                 {memberPosts.map((post) => (
                   <li key={post.slug}>
                     <Link to="/blog/$slug" params={{ slug: post.slug }}>
-                      {post.title}
+                      {post.title} <ArrowLeftIcon aria-hidden="true" className="direction-icon" />
                     </Link>
                   </li>
                 ))}

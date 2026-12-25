@@ -1,3 +1,4 @@
+import { CaretLeftIcon, CircleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member } from "../data/model";
 
@@ -26,8 +27,9 @@ export function MemberCard({
           </Link>
         </Heading>
         <p className="member-card-role">{member.role}</p>
-        {showAvailability && member.available && <p className="availability">آمادهٔ همکاری</p>}
+        {showAvailability && member.available && <p className="availability"><CircleIcon aria-hidden="true" className="availability-icon" weight="fill" />آمادهٔ همکاری</p>}
       </div>
+      <CaretLeftIcon aria-hidden="true" className="direction-icon card-chevron" />
       {showSkills && member.skills.length > 0 && (
         <ul className="content-tags" aria-label={`مهارت‌های ${member.name}`}>
           {member.skills.slice(0, 3).map((skill) => (

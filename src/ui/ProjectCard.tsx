@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, CaretLeftIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import type { Member, Project } from "../data/model";
 import { ProjectVisual } from "./ProjectVisual";
@@ -23,7 +24,7 @@ export function ProjectCard({ heading: Heading = "h2", project, makers }: Projec
           <span>{makers.length > 1 ? "سازندگان" : "سازنده"}</span>
           {makers.map((maker) => (
             <Link key={maker.id} to="/team/$slug" params={{ slug: maker.slug }}>
-              {maker.name}
+              {maker.name} <CaretLeftIcon aria-hidden="true" className="direction-icon meta-chevron" />
             </Link>
           ))}
         </div>
@@ -37,7 +38,7 @@ export function ProjectCard({ heading: Heading = "h2", project, makers }: Projec
         <div className="project-actions">
           {project.liveUrl && (
             <a className="action action-primary" href={project.liveUrl} aria-label={`نسخهٔ زندهٔ ${project.title}`}>
-              <span aria-hidden="true">↗</span> نسخهٔ زنده
+              <ArrowUpRightIcon aria-hidden="true" /> نسخهٔ زنده
             </a>
           )}
           <Link

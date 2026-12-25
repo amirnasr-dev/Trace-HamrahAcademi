@@ -1,3 +1,4 @@
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { members } from "../../data/members";
@@ -67,42 +68,48 @@ export function ProjectsPage({ search, onSearchChange }: ProjectsPageProps) {
 
         <label>
           سازنده
-          <select
-            className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
-            name="member"
-            value={member}
-            onChange={(event) =>
-              updateSearch({ ...activeSearch, member: event.target.value })
-            }
-          >
-            <option value="">همهٔ سازنده‌ها</option>
-            {unknownMember && <option value={member}>سازندهٔ ناشناخته</option>}
-            {members.map((candidate) => (
-              <option key={candidate.id} value={candidate.slug}>
-                {candidate.name}
-              </option>
-            ))}
-          </select>
+          <span className="select-field">
+            <select
+              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              name="member"
+              value={member}
+              onChange={(event) =>
+                updateSearch({ ...activeSearch, member: event.target.value })
+              }
+            >
+              <option value="">همهٔ سازنده‌ها</option>
+              {unknownMember && <option value={member}>سازندهٔ ناشناخته</option>}
+              {members.map((candidate) => (
+                <option key={candidate.id} value={candidate.slug}>
+                  {candidate.name}
+                </option>
+              ))}
+            </select>
+            <CaretDownIcon aria-hidden="true" className="select-icon" />
+          </span>
         </label>
 
         <label>
           برچسب
-          <select
-            className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
-            name="tag"
-            value={tag}
-            onChange={(event) =>
-              updateSearch({ ...activeSearch, tag: event.target.value })
-            }
-          >
-            <option value="">همهٔ برچسب‌ها</option>
-            {unknownTag && <option value={tag}>برچسب ناشناخته</option>}
-            {tags.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <span className="select-field">
+            <select
+              className="tw:block tw:w-full tw:min-w-0 tw:min-h-[44px]!"
+              name="tag"
+              value={tag}
+              onChange={(event) =>
+                updateSearch({ ...activeSearch, tag: event.target.value })
+              }
+            >
+              <option value="">همهٔ برچسب‌ها</option>
+              {unknownTag && <option value={tag}>برچسب ناشناخته</option>}
+              {tags.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <CaretDownIcon aria-hidden="true" className="select-icon" />
+          </span>
         </label>
 
         <div className="project-filter-actions">

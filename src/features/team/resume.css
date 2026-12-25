@@ -19,9 +19,8 @@
 .resume-contact .resume-list, .resume-section .resume-list:has(a) { gap: 0; }
 .resume-contact a { gap: .4rem; max-inline-size: 100%; }
 .resume-contact bdi { min-inline-size: 0; }
-.resume-contact a[href^="https:"]::after { content: "↗"; }
+.resume-contact a svg, .resume-section .resume-list a svg { inline-size: 1em; block-size: 1em; flex: none; }
 .resume-section .resume-list a { gap: .5rem; }
-.resume-section .resume-list a::after { content: "←"; }
 .resume-section p { line-height: 2; }
 .resume-section .resume-period { margin-block-end: .25rem; }
 .resume-download { inline-size: min(100%, 22rem); margin-block-start: 8px; }
@@ -38,6 +37,10 @@
     --muted: #414443;
     --sage-strong: #314833;
     --line: #c6c9c6;
+    --availability-bg: #e3eddc;
+    --availability-ink: #334e2d;
+    --nav-active: #e0e9da;
+    --gold: #896322;
     color-scheme: light;
     background: var(--canvas);
     color: var(--ink);

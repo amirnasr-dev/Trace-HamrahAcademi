@@ -1,3 +1,4 @@
+import { ArrowLeftIcon, CaretLeftIcon, EnvelopeSimpleIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 import { members } from "../../data/members";
 import { posts } from "../../data/posts";
@@ -27,10 +28,10 @@ export function HomePage() {
           <p className="home-description">{team.description}</p>
           <div className="home-actions">
             <a className="action action-primary" href="#featured-projects">
-              <span aria-hidden="true">←</span> دیدن پروژه‌ها
+              <ArrowLeftIcon aria-hidden="true" className="direction-icon" /> دیدن پروژه‌ها
             </a>
             <a className="action action-outline" href="#team-contact">
-              <span aria-hidden="true">✉</span> تماس با اعضا
+              <EnvelopeSimpleIcon aria-hidden="true" /> تماس با اعضا
             </a>
           </div>
         </div>
@@ -50,7 +51,7 @@ export function HomePage() {
         <div className="home-section-heading">
           <h2 id="home-members">اعضای تیم</h2>
           <Link to="/team">
-            فهرست اعضا <span className="home-section-chevron" aria-hidden="true" />
+            فهرست اعضا <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
         <ul className="members">
@@ -64,7 +65,7 @@ export function HomePage() {
         <div className="home-section-heading">
           <h2 id="featured-projects" tabIndex={-1}>پروژه‌های منتخب</h2>
           <Link to="/projects">
-            همهٔ پروژه‌ها <span className="home-section-chevron" aria-hidden="true" />
+            همهٔ پروژه‌ها <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
         <div className="project-grid">
@@ -83,7 +84,7 @@ export function HomePage() {
         <div className="home-section-heading">
           <h2 id="featured-posts">نوشته‌های منتخب</h2>
           <Link to="/blog">
-            همهٔ نوشته‌ها <span className="home-section-chevron" aria-hidden="true" />
+            همهٔ نوشته‌ها <CaretLeftIcon aria-hidden="true" className="direction-icon home-section-chevron" />
           </Link>
         </div>
         <div className="home-cards tw:grid tw:gap-4 tw:md:grid-cols-2">
