@@ -72,6 +72,70 @@ export function Layout() {
     });
   }, [router, currentTeam.name]);
 
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!content || reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.removeAttribute("data-reveal-pending");
+        if (reducedMotion.matches) return;
+        const animation = entry.target.animate(
+          [{ opacity: 0, transform: "translateY(36px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 450, delay: Math.min(index, 4) * 90, easing: "ease-out", fill: "backwards" },
+        );
+        animations.add(animation);
+        animation.finished.then(() => animations.delete(animation), () => animations.delete(animation));
+      });
+    }, { threshold: 0.1 });
+
+    let registered = new WeakSet<Element>();
+    const observeTargets = () => {
+      const startup = document.getElementById("startup-loading");
+      if (startup && !startup.classList.contains("startup-ready")) return;
+      const groups = ".home-intro, .home-section-heading, .home-contact, .project-detail-hero, .project-story > section, .resume-profile, .resume-section, .resume-contact, .project-filter, .team-tools, .member-card, .project-card, .post-card";
+      const elements = groups + ", h1, h2, h3, p, a, button, input, select, img, li, form, [role=status]";
+      content.querySelectorAll(elements).forEach((target) => {
+        if (registered.has(target) || target.parentElement?.closest(groups)) return;
+        if (!target.getClientRects().length) return;
+        registered.add(target);
+        target.setAttribute("data-reveal-target", "");
+        target.setAttribute("data-reveal-pending", "");
+        observer.observe(target);
+      });
+    };
+    observeTargets();
+    const unsubscribe = router.subscribe("onRendered", ({ pathChanged, fromLocation, toLocation }) => {
+      if (!pathChanged && fromLocation?.hash === toLocation.hash) return;
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      animations.clear();
+      registered = new WeakSet<Element>();
+      observeTargets();
+    });
+    window.addEventListener("trace:startup-exiting", observeTargets);
+    const contentObserver = new MutationObserver(observeTargets);
+    contentObserver.observe(content, { childList: true, subtree: true });
+    const finishOnFocus = () => {
+      animations.forEach((animation) => animation.finish());
+      content.querySelectorAll("[data-reveal-pending]:focus-within").forEach((target) => target.removeAttribute("data-reveal-pending"));
+    };
+    content.addEventListener("focusin", finishOnFocus);
+    return () => {
+      unsubscribe();
+      window.removeEventListener("trace:startup-exiting", observeTargets);
+      contentObserver.disconnect();
+      content.querySelectorAll("[data-reveal-pending]").forEach((target) => target.removeAttribute("data-reveal-pending"));
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      content.removeEventListener("focusin", finishOnFocus);
+    };
+  }, [router]);
   function closeMenu() {
     setIsMenuOpen(false);
     menuButtonRef.current?.focus({ preventScroll: true });
@@ -98,7 +162,7 @@ export function Layout() {
     const props = {
       className: "action action-outline header-contact",
       onClick: handleNavigation,
-      children: <><EnvelopeSimpleIcon aria-hidden="true" weight="bold" /> <bdi>{t.contact}</bdi></>,
+      children: <><EnvelopeSimpleIcon aria-hidden="true" weight="bold" /> <bdi>{t.contactAction}</bdi></>,
     };
     // Native fragments can refocus the contact section even on repeat visits.
     return onHomePage

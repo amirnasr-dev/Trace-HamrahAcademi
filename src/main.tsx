@@ -12,6 +12,10 @@ initializeLanguage();
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing application root");
+const unsubscribeStartup = router.subscribe("onRendered", () => {
+  unsubscribeStartup();
+  window.dispatchEvent(new Event("trace:startup-ready"));
+});
 createRoot(root).render(
   <StrictMode>
     <RouterProvider router={router} />
