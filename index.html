@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>تیم trace</title>
+    <link rel="stylesheet" href="/src/styles/startup-loading.css" />
     <script>
       try {
         const language = localStorage.getItem("trace-language") === "en" ? "en" : "fa";
@@ -22,7 +23,41 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="startup-loading" role="status" aria-label="Loading Trace">
+      <svg viewBox="0 0 450 218" aria-hidden="true" focusable="false">
+        <circle cx="340" cy="80" r="69" fill="var(--startup-gold)" />
+        <path d="M225 80 C225 144 277 195 340 195 C375 195 406 180 427 156" stroke="var(--startup-gold)" stroke-width="46" stroke-linecap="round" fill="none" />
+        <circle cx="110" cy="80" r="69" fill="var(--startup-sage)" />
+        <path d="M23 156 C44 180 75 195 110 195 C173 195 225 144 225 80 L225 23" stroke="var(--startup-sage)" stroke-width="46" stroke-linecap="round" fill="none" />
+      </svg>
+      <a id="startup-retry" href="" hidden>تلاش مجدد</a>
+    </div>
+    <div id="root" inert></div>
+    <script>
+      const startup = document.getElementById("startup-loading");
+      const retry = document.getElementById("startup-retry");
+      const startupStartedAt = performance.now();
+      if (document.documentElement.lang === "en") retry.textContent = "Retry";
+      else startup.setAttribute("aria-label", "در حال بارگذاری Trace");
+      window.setTimeout(() => {
+        if (startup.isConnected && !startup.classList.contains("startup-ready")) {
+          startup.setAttribute("role", "alert");
+          retry.hidden = false;
+        }
+      }, 12000);
+      window.addEventListener("trace:startup-ready", () => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const remaining = reducedMotion ? 0 : Math.max(0, 2400 - (performance.now() - startupStartedAt));
+        window.setTimeout(() => {
+          document.getElementById("root").removeAttribute("inert");
+          startup.classList.add("startup-ready");
+          window.dispatchEvent(new Event("trace:startup-exiting"));
+          if (reducedMotion) startup.remove();
+          else window.setTimeout(() => startup.remove(), 1230);
+        }, remaining);
+      }, { once: true });
+    </script>
+    <noscript><style>#startup-loading { display: none; }</style>JavaScript is required to open Trace.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -38,7 +38,7 @@ export function HomePage() {
               <CaretLeftIcon aria-hidden="true" weight="bold" className="direction-icon" />
             </a>
             <a className="action action-outline" href="#team-contact">
-              <span>{t.contact}</span>
+              <span>{t.contactAction}</span>
               <EnvelopeSimpleIcon aria-hidden="true" weight="bold" />
             </a>
           </div>
